@@ -4,6 +4,8 @@ title: generator tree 产物目录整级所有权，不能与手写文件混住�
 modules: [generator]
 created: 2026-10-02
 parent: ""
+dropped: 用户 2026-11-30 决定不做：2026-11-08 退回需求池时写明的重新下发条件至今未出现，用户此前也表示不记得有此需求；真遇到时由用户重新提出
+dropped_at: 2026-11-30
 ---
 
 来源：codegen-unified 模板体系验证（`validation-list-page.md`「P2 目录混住限制」，2026-09-02）。

@@ -1,11 +1,11 @@
 ---
 name: done-coding-catalog
-description: Use before hand-writing UI, request / login / auth code, generic utilities, project scaffolds, module pages or release scripts in a done-coding / done-creating project, or when the user asks whether done-coding already provides something（动手写界面、请求与登录、通用工具代码、发布流程之前；用户问「done-coding 有没有某某」「有哪些系列 / 包 / 模板」）. Looks up the live capability catalog (done-coding npm series and members, done-creating packages from registered repos, template-hub project and module templates), checks what the current project already installs, and guides to installing (with user confirmation) and using the right package — or to a seam + issue when something is missing.
+description: Use before hand-writing UI, request / login / auth code, generic utilities, project scaffolds, module pages or release scripts in a done-coding / done-creating project, or when the user asks whether done-coding already provides something（动手写界面、请求与登录、通用工具代码、发布流程之前；用户问「done-coding 有没有某某」「有哪些系列 / 包 / 模板」）. Looks up the live capability catalog (done-coding npm series and members, done-creating packages from registered repos, template-hub project and module templates), checks what the current project already installs, and guides to installing (with user confirmation) and using the right package — or to a seam recorded in the gap table when something is missing.
 ---
 
 # 能力目录（done-coding-catalog）
 
-动手写之前先查：done-coding 已经有的，用上；有但缺一点的，按接缝做并提 issue；确实没有，才手写并写明查过哪里。
+动手写之前先查：done-coding 已经有的，用上；有但缺一点的，按接缝做、记进缺口表并告诉用户；确实没有，才手写并写明查过哪里。
 
 本技能**不带任何包清单**——目录每次从事实源现取（npm 已发布包、仓库注册表里本机仓的 package.json / pyproject.toml、模板清单、各模块模板的 schema.json），技能只讲何时查、怎么查、查到之后做什么。
 
@@ -42,10 +42,10 @@ description: Use before hand-writing UI, request / login / auth code, generic ut
 
 ## 有，但缺一点
 
-按 blueprint 0041 做**接缝件**，不整块手写：
+先做**接缝件**顶上，不整块手写：
 - 接缝件对页面暴露的接口按「希望 done-coding 提供的样子」设计，内部先手写；多领域共用的放应用壳，只属一个领域的放该领域内。
-- 文件里写标注 `@done-coding-seam <issue 标识>：<一句说明>`，并登记到治理 `SNAPSHOT.md` 的 `## done-coding 缺口表`（列：缺口 / 接缝件 / issue / 状态）。格式与核对见 cli-harness 技能「缺口表闸」。
-- 向提供该包的仓提 issue：`done-coding harness scope list --inbox` 找收件箱，`done-coding harness issue <仓名> …`（见 cli-harness 技能）。没有收件箱的仓，正文记在本仓记录里并告知用户。
+- 文件里写标注 `@done-coding-seam <issue 标识>：<一句说明>`，并登记到治理 `SNAPSHOT.md` 的 `## done-coding 缺口表`（列：缺口 / 接缝件 / issue / 状态）。还没提 issue 时，标注不带标识，缺口表 issue 一列写「未提」。格式与核对见 cli-harness 技能「缺口表闸」。
+- 把缺口告诉用户，[MUST NOT] 自行向提供该包的仓提 issue。用户明确说「给 <仓名> 提 issue」时才提：`done-coding harness scope list --inbox` 找收件箱，`done-coding harness issue <仓名> …`（见 cli-harness 技能），提完把标识补进标注与缺口表。
 
 ## 确实没有
 

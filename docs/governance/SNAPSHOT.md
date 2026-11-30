@@ -12,7 +12,7 @@
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | config · extract · git · inject · publish | 未建模块快照 → 现状见 `docs/TECH_SNAPSHOT.md` §4 / `docs/BUSINESS_SNAPSHOT.md` §4                                                                                                            |
 | cli-skills                                | 未建模块快照 → `packages/cli-skills/docs/{BUSINESS,TECH}_SNAPSHOT.md`                                                                                                                        |
-| harness                                   | `modules/harness/SNAPSHOT.md`（含指令预算与兼容入口闸、issue 家目录路径替换、归属 / 引用 / 缺口表三闸与 catalog 已发布；三闸试用反馈修正与 public 使用方 / `__all__` 可选规则 0.6.0 已发布） |
+| harness                                   | `modules/harness/SNAPSHOT.md`（含指令预算与兼容入口闸、issue 家目录路径替换、归属 / 引用 / 缺口表三闸与 catalog 已发布；三闸试用反馈修正与 public 使用方 / `__all__` 可选规则 0.6.0 已发布；skill 改为提 issue 须用户明确要求、去掉私有仓引用，v4g0vc 未发布；现行文档与示例不点名本机其他仓，hghb0q 未发布） |
 | generator                                 | `modules/generator/SNAPSHOT.md`（lodash.template 钉版 + prettier 就近解析 + tree templates 已发布；format ruff、拒写去调用栈与越界判定解开符号链接 0.7.0 已发布）                            |
 | create                                    | `modules/create/SNAPSHOT.md`（templates 子命令与模板链接越界防护已发布；本机模板还原取当前分支、去掉 template.lock 未发布）                                                                  |
 | component                                 | `modules/component/SNAPSHOT.md`（缺配置提示初始化命令）                                                                                                                                      |
