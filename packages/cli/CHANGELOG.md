@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.24.5-alpha.0](https://github.com/done-coding/done-coding-cli/compare/done-coding@0.24.4...done-coding@0.24.5-alpha.0) (2026-11-30)
+
+### Bug Fixes
+
+- skill 不再引导会话自行提 issue，现行内容不再点名本机其他仓 ([#67](https://github.com/done-coding/done-coding-cli/issues/67)) ([8772908](https://github.com/done-coding/done-coding-cli/commit/8772908d326678d2548375c6a5912b63557ef595))
+
 ## [0.24.4](https://github.com/done-coding/done-coding-cli/compare/done-coding@0.24.3...done-coding@0.24.4) (2026-11-27)
 
 **Note:** Version bump only for package done-coding
