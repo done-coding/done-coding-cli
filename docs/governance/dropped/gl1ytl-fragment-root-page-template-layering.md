@@ -4,6 +4,8 @@ title: generator tree 的页面级碎片与模板级碎片共用 fragmentRoot，
 modules: [generator]
 created: 2026-10-02
 parent: ""
+dropped: 用户 2026-11-30 决定不做：2026-11-08 退回需求池时写明的重新下发条件至今未出现，用户此前也表示不记得有此需求；真遇到时由用户重新提出
+dropped_at: 2026-11-30
 ---
 
 来源：codegen-unified 验证报告 §三-2（2026-09-02，qd-ai 列表页复刻）。

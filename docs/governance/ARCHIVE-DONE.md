@@ -3,7 +3,7 @@
 > 文档定位：快照型清单 · **[MUST] 由 `scripts/governance-lists.py` 重生成，[MUST NOT] 手工维护**
 > 归档目录 [MUST] 只留 `PROGRESS.md`（条目正文交付时删除）。
 
-共 **40** 个已交付批次。
+共 **44** 个已交付批次。
 
 | 批次 | 所涉领域 | 交付记录 |
 |---|---|---|
@@ -29,6 +29,8 @@
 | `fqrlh8-harness-after-chain` | harness | [PROGRESS](archive/fqrlh8-harness-after-chain/PROGRESS.md) |
 | `g4p7sa-create-stale-origin-head` | create | [PROGRESS](archive/g4p7sa-create-stale-origin-head/PROGRESS.md) |
 | `ggjh2p-capability-catalog` | create · generator · harness | [PROGRESS](archive/ggjh2p-capability-catalog/PROGRESS.md) |
+| `hghb0q-depend-only-wording` | cli-skills · harness · showcase | [PROGRESS](archive/hghb0q-depend-only-wording/PROGRESS.md) |
+| `iasw7u-pnpm12-install-readme` | dex · showcase | [PROGRESS](archive/iasw7u-pnpm12-install-readme/PROGRESS.md) |
 | `iq085o-package-instructions-to-agents` | cc-switch · cli-skills · dex · harness | [PROGRESS](archive/iq085o-package-instructions-to-agents/PROGRESS.md) |
 | `mhzjan-scope-registry-retire-ai-mrm` | ai · create · harness · mrm | [PROGRESS](archive/mhzjan-scope-registry-retire-ai-mrm/PROGRESS.md) |
 | `mxmvvs-publish-site-content` | showcase | [PROGRESS](archive/mxmvvs-publish-site-content/PROGRESS.md) |
@@ -36,10 +38,12 @@
 | `oywqvv-cc-switch-settings-v2` | cc-switch · dex | [PROGRESS](archive/oywqvv-cc-switch-settings-v2/PROGRESS.md) |
 | `p04o9a-cli-harness-impl` |  | [PROGRESS](archive/p04o9a-cli-harness-impl/PROGRESS.md) |
 | `pqvn2w-instruction-gate` | cli-skills · harness | [PROGRESS](archive/pqvn2w-instruction-gate/PROGRESS.md) |
+| `q7m2xk-catalog-description-no-issue` | harness | [PROGRESS](archive/q7m2xk-catalog-description-no-issue/PROGRESS.md) |
 | `q8m4vx-cc-switch-symlinked-home` | cc-switch | [PROGRESS](archive/q8m4vx-cc-switch-symlinked-home/PROGRESS.md) |
 | `r58lj4-release-prep-2026-11-20` | showcase | [PROGRESS](archive/r58lj4-release-prep-2026-11-20/PROGRESS.md) |
 | `r8m2qx-issue-home-tilde` | harness | [PROGRESS](archive/r8m2qx-issue-home-tilde/PROGRESS.md) |
 | `s12mli-development-rules-migrate` | harness | [PROGRESS](archive/s12mli-development-rules-migrate/PROGRESS.md) |
+| `v4g0vc-issue-by-user-request` | harness | [PROGRESS](archive/v4g0vc-issue-by-user-request/PROGRESS.md) |
 | `v6jcsk-create-template-config` | create | [PROGRESS](archive/v6jcsk-create-template-config/PROGRESS.md) |
 | `wugnnx-cli-harness-skeleton` | harness | [PROGRESS](archive/wugnnx-cli-harness-skeleton/PROGRESS.md) |
 | `x775xw-root-instructions-to-agents` | harness | [PROGRESS](archive/x775xw-root-instructions-to-agents/PROGRESS.md) |

@@ -16,4 +16,4 @@ harness-workspace 治理机制的工具化：治理清单生成、治理闸（�
 ## 领域边界
 
 - 只做机械检查与文件生成，不裁决需求取舍（分诊 / 划批判断属使用方会话）。
-- 不依赖 Python；目标取代 `~/.claude/scripts/governance-lists.py` 与各仓 `docs/governance/scripts/gates.py`（现状见 `SNAPSHOT.md`）。
+- 不依赖 Python；目标取代 harness-workspace skill 自带的 `governance-lists.py` 与各仓自写的 `gates.py` 类闸脚本（现状见 `SNAPSHOT.md`）。

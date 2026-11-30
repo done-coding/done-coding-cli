@@ -32,7 +32,7 @@ fi
 | 改了 `backlog/` `schedule/` `archive/` `dropped/` `issue/` 下任何条目 / 批次 | `done-coding harness lists`                          |
 | 下发批次前、交付收口前、提交治理改动前                                       | `done-coding harness check`                          |
 | 对齐领域归属：查无主文件 / 某文件归谁                                        | `done-coding harness owners [--unowned] [文件…]`     |
-| 要向**另一个仓**（本治理目录管辖之外）反馈问题                               | `done-coding harness issue <仓名或仓根>`             |
+| 用户明确要求给**另一个仓**（本治理目录管辖之外）提 issue                     | `done-coding harness issue <仓名或仓根>`             |
 | 查哪些仓收 issue / 某仓是做什么的                                            | `done-coding harness scope list --inbox`             |
 | 把本仓登记进仓库注册表 / 校验注册表                                          | `done-coding harness scope register` / `scope check` |
 
@@ -68,7 +68,7 @@ done-coding harness owners --unowned # 列出全部无主代码文件（对齐�
 
 - **归属闸**（数据：`MODULES.md` 领域表的 `paths` 列 + 首列表头为 `共享骨架` 的表）：每份跟踪的代码文件（含测试）恰属一个领域，或不属领域时恰属一个骨架件；领域优先，骨架可按容器整块登记。报无主、重叠、status 非法（须以 active / not_implemented / retired 开头）、未实现领域下有实现文件、active 领域无代码、public 失效。生成物等写进 `ownership.exclude`。
 - **引用闸**（数据：领域表 `public` 列）：领域之间、壳到领域、测试到领域的引用只许落在被引领域的 `public` 内；骨架表有 `public` 列时，领域到壳也只许落在该行 `public`。public 条目可加使用方前缀：`` `骨架:<路径>` `` 只对共享骨架开放（领域给装配的入口），`` `测试:<路径>` `` 只对测试文件开放（骨架给各领域测试的装配句柄）。可选 `imports.exportedNames: true`：跨归属 `from X import name` 的 name 须在 X 的 `__all__` 内。识别 TS / JS / Vue / Svelte（相对路径 + tsconfig paths；Vue 只扫 `<script>` 块）与 Python（相对导入 + src 布局 + pytest 测试基准目录；字符串与注释里的不算）；动态拼接、`import.meta.glob`、只在 vite 里的别名不识别。分段启用用 `imports.include`。收违规三选一：改走公开入口；判为应公开（只给装配 / 测试的加前缀）；**测试归入被测领域**——只测一个领域内部的测试移进该领域测试目录并登记进其 `paths`（如 `backend/services/<svc>/tests/domains/<领域>/`）。
-- **缺口表闸**（blueprint 0041）：治理 `SNAPSHOT.md` 的 `## done-coding 缺口表` 下第一张表，列 `缺口` / `接缝件` / `issue` / `状态`；接缝件只写反引号仓根相对路径或「无」，已替换行的接缝件随替换删掉写「已删」；状态 等待 / 已可替换 / 已替换；接缝件文件写标注词 `@done-coding-seam <issue 标识>`，一个文件可承载多个接缝。表与标注双向核对，标识只对上已替换行的标注要去掉。
+- **缺口表闸**：治理 `SNAPSHOT.md` 的 `## done-coding 缺口表` 下第一张表，列 `缺口` / `接缝件` / `issue` / `状态`；接缝件只写反引号仓根相对路径或「无」，已替换行的接缝件随替换删掉写「已删」；状态 等待 / 已可替换 / 已替换；接缝件文件写标注词 `@done-coding-seam <issue 标识>`，一个文件可承载多个接缝。表与标注双向核对，标识只对上已替换行的标注要去掉。
 
 路径模式：无通配 = 文件或目录；`**` 跨目录，`*` / `?` 不跨 `/`，`{a,b}` 展开；命中目录即覆盖其下全部（`*` 等于全部，根目录文件写 `*.cjs` 这类）。修违规前先用 `owners` 看清归属，不要为了过闸把文件塞进骨架。
 
@@ -92,6 +92,8 @@ done-coding harness instructions --json   # { budget, files: [{ file, bytes }], 
 ```bash
 done-coding harness issue <仓名|仓根路径> -t "一句话标题" -s semantic-slug -b ./issue-body.md
 ```
+
+[MUST] 只在用户明确要求并指名目标仓时执行，[MUST NOT] 自行决定投递；自己发现别的仓或所依赖的包有问题，记在本仓并告诉用户。
 
 **用户说「给 <仓名> 提 issue」时 [MUST] 按此寻址**，[MUST NOT] 凭记忆猜路径：
 
