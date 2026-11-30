@@ -4,6 +4,8 @@ title: tree 基座版本闸支持非 npm 基座（如 Python fastapi）
 modules: [generator]
 created: 2026-11-06
 parent: dyynp0
+dropped: 用户 2026-11-30 决定不做：2026-11-08 退回需求池时写明的重新下发条件至今未出现，用户此前也表示不记得有此需求；真遇到时由用户重新提出
+dropped_at: 2026-11-30
 ---
 
 ## 现状（2026-11-06，批次 3r4dvv 交付后）

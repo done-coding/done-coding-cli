@@ -28,7 +28,7 @@ done-coding-cli 是一个面向 **Node.js 前端/全栈开发者**的 CLI 工具
 | AI/MCP 辅助 | AI 对话走 `DC dex`；MCP server（`dc-mcp`）把 create / generator 暴露为 Tools/Resources/Prompts 供 AI agent 调用 |
 | Claude Code 在多个模型服务商 / 模型间切换要手改环境变量 | `DC cc-switch`：按 profile 注入 env 后启动 `claude`，其余参数原样透传 |
 | 想要一个自带 done-coding 能力的编码智能体 | `DC dex`：基于 pi-coding-agent 的交互式编码智能体，一次性导入 cc-switch 的模型配置，内置 generator 工具 |
-| 让 Claude Code / Codex 会用 done-coding 命令 | 插件 `done-coding`（市场目录仓 done-coding-agent-plugins，内容 = npm `@done-coding/cli-skills`，随包带 Claude / Codex 插件清单）；不装插件时用 `dc-cli-skills install` 备用 |
+| 让 Claude Code / Codex 会用 done-coding 命令 | 插件 `done-coding`（经公开插件市场安装，命令见下文「AI 编码工具插件」；内容 = npm `@done-coding/cli-skills`，随包带 Claude / Codex 插件清单）；不装插件时用 `dc-cli-skills install` 备用 |
 | 多仓 harness-workspace 治理：清单要手工同步、闸依赖本机 Python 脚本、跨仓提 issue 易漏步骤 | `DC harness lists / check / issue`：清单生成、治理闸、跨仓提单一条命令完成 |
 | 记不住子命令与选项 | `done-coding completion [zsh\|bash]` 输出补全脚本，source 一次后全命令 tab 补全 |
 

@@ -110,7 +110,7 @@ DC harness <command>
 - 不覆盖：动态拼接的路径、`import.meta.glob`、只在 vite 配置里的别名（未写进 tsconfig）、Python 的 `importlib` / 字符串模块名。
 - 过渡：`imports.include` 只查引用方落在这些模式内的引用（例如先只查前端），范围会写进输出附注。
 
-### 缺口表闸（blueprint 0041ⓔ）
+### 缺口表闸
 
 - 位置：治理目录 `SNAPSHOT.md` 里标题 `## done-coding 缺口表`（其后可加说明）下的第一张表。
 - 列（按表头名）：`缺口` · `接缝件` · `issue` · `状态`，可另加 `#`、`备注` 等列。
@@ -138,7 +138,7 @@ DC harness <command>
 
 - **npm 已发布包**：官方源（`--registry` 可换；镜像可能滞后）按维护者检索——维护者取自 `@done-coding/cli-harness` 自身的 maintainers，只收 repository 在同一 GitHub 组织下的包；逐包读 latest 清单拿描述、版本、依赖、弃用说明。
 - **本机仓**：仓库注册表（`dc-harness scope`）登记的仓，按 `pnpm-workspace.yaml` / `workspaces` 读工作区里非 private 或带 `publishConfig` 的 npm 包，另读 `packages/` 目录下名字合法的 `pyproject.toml`（Python 包）。未上公共源的包（私有源、Python）从这里来；本机版本与 npm 比对。
-- **系列** = 包所在仓。概述取注册表定位；仓未登记时取与系列同名的聚合包描述（仓名去掉组织前缀，如 `done-coding-forge` → `@done-coding/forge`）。
+- **系列** = 包所在仓。概述取注册表定位；仓未登记时取与系列同名的聚合包描述（仓名去掉组织前缀，如 `acme-kit` → `@acme/kit`）。
 - **聚合关系**：一个包的 `dependencies` 含 ≥ 2 个同系列包即「聚合入口」；被聚合入口包含的标「已含在 … 里」；都不是的标「需单独安装」；同系列 `peerDependencies` 标「须搭配」。
 - `--installed`：当前项目 `package.json` 声明与 `node_modules` 实装的目录内包；同系列各包同版本发布时（目录里版本一致），实装版本不一致即提示。
 - `--check`（退出码 1）：本机仓版本落后 npm、包缺 description、系列缺概述、npm 清单读取失败或未比对。离线不会显示为通过。
@@ -178,7 +178,7 @@ dc-harness instructions --json
 ## issue：跨仓提单
 
 ```bash
-dc-harness issue template-hub -t "模板缺少 apps/ 工作区配置" -s monorepo-apps-workspace -b ./body.md
+dc-harness issue my-templates -t "模板缺少 apps/ 工作区配置" -s monorepo-apps-workspace -b ./body.md
 ```
 
 - 目标可写仓根路径，或注册表里的仓名（已存在的目录优先按路径解析）。
@@ -193,8 +193,8 @@ dc-harness issue template-hub -t "模板缺少 apps/ 工作区配置" -s monorep
 
 ```json
 {
-  "name": "dotfiles",
-  "path": "<全局配置仓的绝对路径>",
+  "name": "my-config",
+  "path": "<仓根的绝对路径>",
   "positioning": "一句话定位",
   "accepts": "受理哪些反馈",
   "governance": {

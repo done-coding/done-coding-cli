@@ -17,6 +17,14 @@ done-coding --help
 
 也可在项目中 `npm install --save-dev done-coding`，通过 `npx done-coding --help` 调用。`done-coding`、`DC`、`dc-cli` 三个入口等价；macOS / Linux 请使用这些明确的名字，避免和系统 `dc` 命令冲突。
 
+用 pnpm 12 装进项目时，pnpm 默认不运行依赖的安装脚本，并因此以退出码 1 结束（包其实已装好）。被拦下的脚本都不影响使用（done-coding 自己的只打印使用提示）；需要退出码为 0 时（如在 CI 里）显式放行：
+
+```bash
+pnpm add -D done-coding --allow-build=done-coding --allow-build=@google/genai --allow-build=protobufjs
+```
+
+`pnpm add -g done-coding` 全局安装只提示脚本被忽略，退出码为 0，无需额外参数。
+
 多数命令要求 Node.js >= 18；Dex 要求 >= 22.19.0。
 
 ## 主包与独立命令

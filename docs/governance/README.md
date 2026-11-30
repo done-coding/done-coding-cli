@@ -29,7 +29,7 @@ LC_ALL=C tr -dc 'a-z0-9' </dev/urandom | head -c6 # 条目 / 批次 id
 ```
 
 > `gov:*` 直接跑 `packages/harness/es/`，全新 clone 先 `pnpm install && pnpm -F "@done-coding/cli-harness..." build`（`...` 连同依赖一起构建）。
-> 清单文件头仍写「由 `scripts/governance-lists.py` 重生成」：与全局生成器逐字节一致是迁移验收口径，待全局 py 退役（`~/.claude` 侧 specs+Gate）时统一改。
+> 清单文件头仍写「由 `scripts/governance-lists.py` 重生成」：与全局生成器逐字节一致是迁移验收口径，待 harness-workspace skill 自带的生成器退役时统一改。
 
 ## 与既有文档的关系
 

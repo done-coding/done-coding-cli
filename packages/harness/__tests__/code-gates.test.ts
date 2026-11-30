@@ -35,7 +35,7 @@ const MODULES = `# MODULES
 
 const SNAPSHOT = `# SNAPSHOT
 
-## done-coding 缺口表（blueprint 0041ⓔ）
+## done-coding 缺口表（接缝登记）
 
 | # | 缺口 | 接缝件 | issue | 状态 |
 | --- | --- | --- | --- | --- |

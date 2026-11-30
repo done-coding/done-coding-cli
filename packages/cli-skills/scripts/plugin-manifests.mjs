@@ -1,7 +1,7 @@
 /**
  * 生成插件清单：`.claude-plugin/plugin.json`、`.codex-plugin/plugin.json`。
  * ---
- * 本包即插件 `done-coding` 的内容（市场目录仓 done-coding-agent-plugins 以 npm 本包为来源）。
+ * 本包即插件 `done-coding` 的内容（插件市场以 npm 上的本包为来源）。
  * 版本只认 package.json：构建时生成，lerna publish 的 prepack 在改版本之后执行，
  * 发出去的清单版本必与包一致；生成物不入库（同 src/injectInfo.json）。
  */
