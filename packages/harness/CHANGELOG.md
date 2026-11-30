@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.6.1](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-harness@0.6.0...@done-coding/cli-harness@0.6.1) (2026-11-30)
+
+### Bug Fixes
+
+- skill 不再引导会话自行提 issue，现行内容不再点名本机其他仓 ([#68](https://github.com/done-coding/done-coding-cli/issues/68)) ([7d8fb66](https://github.com/done-coding/done-coding-cli/commit/7d8fb665e6899353d4d2c8eba309be52b34a66d3))
+
 # [0.6.0](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-harness@0.5.0...@done-coding/cli-harness@0.6.0) (2026-11-20)
 
 ### Features
