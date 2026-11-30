@@ -1,15 +1,12 @@
 # AI 指令 — done-coding-cli
 
-> 本仓专属规则（Claude Code 与 Codex 共读）；工作区通用规则见工作区根 `CLAUDE.md` / `AGENTS.md`。优先级：本文件 > coding-dna > 工作区。
-> 指令文件约定：规则正文只写各目录的 `AGENTS.md`；同级 `CLAUDE.md` 只含一行 `@AGENTS.md`（兼容不读 `AGENTS.md` 的 Claude），[MUST NOT] 往 `CLAUDE.md` 写规则。依赖从 git 仓根启动（子目录启动时上层 `CLAUDE.md` 的引用不展开）。
+done-coding 命令行工具集：主包 `done-coding` 与 `packages/*` 下各子 cli（创建、生成、工程配置、治理工具、MCP、skill 等），多包工作区统一发版。生产级项目，持续迭代。
+
+> 指令文件约定：规则正文只写各目录的 `AGENTS.md`；同级 `CLAUDE.md` 只含一行 `@AGENTS.md`（兼容不读 `AGENTS.md` 的 Claude），[MUST NOT] 往 `CLAUDE.md` 写规则。
 
 ## 开发流程
 
-[MUST] 开始处理本项目任务前，读取并遵守
-`docs/governance/DEVELOPMENT.md`，其中规则适用于整个项目。
-路径相对于本 AGENTS.md 所在的项目根目录，不相对于终端当前目录。
-
-领域划分见 `docs/governance/MODULES.md`；维护治理文档时遵守该目录的 `AGENTS.md`。
+领域划分与批次用法见 `docs/governance/DEVELOPMENT.md`；开批次或改治理目录下的文件时读它。
 
 ## 包管理器 / 工作区
 
