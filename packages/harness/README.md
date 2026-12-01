@@ -27,8 +27,8 @@ DC harness <command>
 | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `dc-harness lists [-d <dir>] [-c]`                                                                   | 从条目 frontmatter 重生成 `BACKLOG` / `SCHEDULE` / `ARCHIVE-DONE` / `DROPPED` / `ISSUE` |
 | `dc-harness instructions [--json]` | AGENTS.md 单文件 / 链路预算与 CLAUDE.md 兼容入口 |
-| `dc-harness check [-d <dir>] [--strict]`                                                             | 治理闸：元闸 + 并行闸 + 收口形态 + 清单零 diff，及归属 / 引用 / 缺口表闸；任一不过退出码 1 |
-| `dc-harness catalog [--json] [--installed] [--check] [--offline] [--registry <源>]` | 能力目录：done-coding 已发布包 + 注册表里本机仓的包，按仓分系列；`--installed` 查当前项目；`--check` 过期即红 |
+| `dc-harness check [-d <dir>] [--strict]`                                                             | 治理闸：元闸 + 并行闸 + 收口形态 + 清单零 diff + 现状文档形状，及归属 / 引用 / 缺口表闸；任一不过退出码 1 |
+| `dc-harness catalog [--json] [--installed] [--check] [--offline] [--registry <源>] [--config <文件>]` | 能力目录：done-coding 已发布包 + 配置的额外来源 + 注册表里本机仓的包，按仓分系列；`--installed` 查当前项目；`--check` 过期即红 |
 | `dc-harness owners [文件…] [--unowned] [--json]`                                                     | 代码归属查询：各领域 / 共享骨架的代码文件数、无主文件清单、指定文件的归属               |
 | `dc-harness issue <仓名或仓根> -t <标题> -s <slug> -b <正文文件>`                                    | 向另一仓的 issue 收件箱提单                                                             |
 | `dc-harness scope list [--inbox] [--json]`                                                           | 列出仓库注册表里登记的仓                                                                |
@@ -46,6 +46,7 @@ DC harness <command>
   - **并行闸**：在途批次（`schedule/` 下）的领域集合两两不相交；同一 `after` 链上的批次（同窗口串行）豁免。`after` 指向不存在的批次、分叉或成环即违规。
   - **收口形态**：在途批次有 `PROGRESS.md`；`archive/` 下批次只留 `PROGRESS.md`；`dropped/` 条目写明 `dropped` 理由或 `merged_into`；`issue/` 条目有 `from`。
   - **清单零 diff**：同 `lists -c`。
+  - **现状文档闸**：见下方「现状文档闸」。
 - 批次的领域 = 条目 `modules` ∪ 批次 `PROGRESS.md` 的 `modules`。
 
 项目配置（可选）`<项目根>/.done-coding/harness/governance/config.json`：
@@ -58,6 +59,37 @@ DC harness <command>
 ```
 
 `domains` 指定领域表从哪个文件（可限定某个二级标题下）读取，缺省为治理目录下 `MODULES.md` 全文。
+
+### 现状文档闸
+
+现状文档只写现在是什么样，经过记在批次进度单。本闸按形状查、不按用词查，对象是仓根 `README.md` 与治理目录下 `modules/<领域>/SNAPSHOT.md`：
+
+| 规则 | 缺省 | 报什么 |
+| --- | --- | --- |
+| 单行长度 `lineLength` | 开，240 | 一行超过上限个字符（按字符计，表格行与代码块不计） |
+| 批次号 `batchIds` | 开 | 出现本治理目录 `schedule/`、`archive/` 下批次目录名的前六位 |
+| 十六进制串 `hashes` | 开 | 7 位及以上、同时含数字与字母的十六进制串，或 `3fa9c2…e1` 这类省略中段的写法（校验和、提交号） |
+| 多个版本号 `versions` | 关 | 一行里出现两个及以上不同的三段式版本号 |
+
+代码块（围栏或缩进，含列表里的）各条都不查；行内代码照查。文档里写 `markdownlint-disable` 一类注释关不掉本闸。Markdown 的解析与单行长度由 [markdownlint](https://github.com/DavidAnson/markdownlint)（MIT）完成。
+
+**缺省只提示，不影响退出码**：每处输出 `⚠️ 现状文档：<文件>:<行号> [<规则>] <问题>；<怎么改>`，末尾汇总 `⚠️ 现状文档闸：N 处提示，不影响退出码`。在 `block` 里列出的规则改为拦截：命中即 `❌`，`check` 退出码 1。
+
+在上面的项目配置里加 `stateDocs` 段逐项开关、调上限、设为拦截；各项都关时输出 `⚠️ 现状文档闸已关闭`：
+
+```json
+{
+  "stateDocs": {
+    "lineLength": 300,
+    "batchIds": true,
+    "hashes": false,
+    "versions": true,
+    "block": ["batchIds", "lineLength"]
+  }
+}
+```
+
+`lineLength` 为正整数或 `false`，`versions` / `batchIds` / `hashes` 为布尔值，`block` 取 `lineLength` / `batchIds` / `hashes` / `versions`（须是已开启的项）；写了未知字段或类型不对即报错。
 
 ## 归属闸 / 引用闸 / 缺口表闸
 
@@ -134,15 +166,41 @@ DC harness <command>
 
 ## catalog — 能力目录
 
-回答「done-coding 有哪些系列、各系列有哪些包、done-creating 提供哪些包」，数据每次现取，不存清单：
+回答「done-coding 有哪些系列、各系列有哪些包，以及你自己登记或配置的其他系列有哪些包」，数据每次现取，不存清单：
 
 - **npm 已发布包**：官方源（`--registry` 可换；镜像可能滞后）按维护者检索——维护者取自 `@done-coding/cli-harness` 自身的 maintainers，只收 repository 在同一 GitHub 组织下的包；逐包读 latest 清单拿描述、版本、依赖、弃用说明。
-- **本机仓**：仓库注册表（`dc-harness scope`）登记的仓，按 `pnpm-workspace.yaml` / `workspaces` 读工作区里非 private 或带 `publishConfig` 的 npm 包，另读 `packages/` 目录下名字合法的 `pyproject.toml`（Python 包）。未上公共源的包（私有源、Python）从这里来；本机版本与 npm 比对。
+- **额外来源**（可选，见下方「配置额外来源」）：你在配置里登记的 npm 作用域，可各带一个源（如自建源），按作用域检索或按给定包名读 latest 清单。公共源之外、本机又没有克隆的系列从这里来。工具不内置任何具体作用域。
+- **本机仓**：仓库注册表（`dc-harness scope`）登记的仓，按 `pnpm-workspace.yaml` / `workspaces` 读工作区里非 private 或带 `publishConfig` 的 npm 包，另读 `packages/` 目录下名字合法的 `pyproject.toml`（Python 包）。未上公共源的包（私有源、Python）只要仓已克隆并登记，就从这里来；本机版本与 npm 比对。
 - **系列** = 包所在仓。概述取注册表定位；仓未登记时取与系列同名的聚合包描述（仓名去掉组织前缀，如 `acme-kit` → `@acme/kit`）。
 - **聚合关系**：一个包的 `dependencies` 含 ≥ 2 个同系列包即「聚合入口」；被聚合入口包含的标「已含在 … 里」；都不是的标「需单独安装」；同系列 `peerDependencies` 标「须搭配」。
 - `--installed`：当前项目 `package.json` 声明与 `node_modules` 实装的目录内包；同系列各包同版本发布时（目录里版本一致），实装版本不一致即提示。
 - `--check`（退出码 1）：本机仓版本落后 npm、包缺 description、系列缺概述、npm 清单读取失败或未比对。离线不会显示为通过。
-- `--offline`：只读注册表里的本机仓。
+- `--offline`：只读注册表里的本机仓（额外来源也不读）。
+
+### 配置额外来源
+
+配置文件缺省 `~/.done-coding/harness/catalog/config.json`（环境变量 `DC_HARNESS_CATALOG_CONFIG` 可改位置，`--config <文件>` 优先）。缺省位置没有文件即没有额外来源；`--config` 指定的文件不存在或格式不对直接报错。
+
+```json
+{
+  "sources": [
+    { "scope": "@acme", "registry": "https://npm.acme.example" },
+    {
+      "scope": "@acme-tools",
+      "registry": "https://npm.acme.example",
+      "series": "acme-tools",
+      "packages": ["@acme-tools/lint", "@acme-tools/release"]
+    }
+  ]
+}
+```
+
+- `scope`（必填）：npm 作用域。
+- `registry`：该作用域所在的源，缺省同 `--registry`。发布在非官方源的包标「发布到 <源>」。
+- `packages`：直接给出包名（须在该作用域下），不检索；源不支持检索接口时用。缺省先用 `scope:<名>` 检索，没有结果再按作用域名检索，只收该作用域下的包。
+- `series`：包清单没写 `repository` 时归入的系列名，缺省为作用域去掉 `@`。写了 `repository` 的按仓名归系列（地址不限 GitHub）。
+- 维护者检索已经收到的包以检索结果为准，不重复列。单个作用域或单个包读取失败只记为「清单读取失败」（`--check` 报出），不影响其余部分。
+- `--installed` 在 npm 未比对时，也按这里登记的作用域补列当前项目的依赖。
 
 项目模板与模块模板不在本命令里：分别用 `create-done-coding templates` 与 `dc-generator tree templates`（各自与创建 / 生成时同源）。
 

@@ -55,7 +55,8 @@
     "vitest": "^1.6.1"
   },
   "dependencies": {
-    "@done-coding/cli-utils": "workspace:0.15.0"
+    "@done-coding/cli-utils": "workspace:0.15.0",
+    "markdownlint": "^0.37.4"
   },
   "engines": {
     "node": ">=18.0.0"

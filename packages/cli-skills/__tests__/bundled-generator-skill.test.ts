@@ -56,7 +56,7 @@ describe("[P3] 内置 cli-generator skill", () => {
     expect(md).toContain("done-coding create templates");
     expect(md).toContain("done-coding generator tree templates");
     // 目录现取：技能里出现的包名只能是驱动查询的 CLI 包，不能是一份系列 / 成员清单
-    const named = new Set(md.match(/@done-(?:coding|creating)\/[a-z][\w-]*/g));
+    const named = new Set(md.match(/@[a-z][\w-]*\/[a-z][\w-]*/g));
     expect([...named].sort()).toEqual([
       "@done-coding/cli-generator",
       "@done-coding/cli-harness",
