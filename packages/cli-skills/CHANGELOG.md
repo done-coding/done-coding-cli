@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.10.3-alpha.0](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-skills@0.10.2...@done-coding/cli-skills@0.10.3-alpha.0) (2026-12-01)
+
+### Features
+
+- **harness:** 能力目录支持配置额外来源；check 新增现状文档闸（markdownlint，缺省只提示） ([#69](https://github.com/done-coding/done-coding-cli/issues/69)) ([46f9a65](https://github.com/done-coding/done-coding-cli/commit/46f9a65479a98b1284141ca0f7fa193f62aa512b))
+
 ## [0.10.2](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-skills@0.10.1...@done-coding/cli-skills@0.10.2) (2026-11-30)
 
 ### Bug Fixes

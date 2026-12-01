@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.9.2-alpha.0](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-mcp@0.9.1...@done-coding/cli-mcp@0.9.2-alpha.0) (2026-12-01)
+
+**Note:** Version bump only for package @done-coding/cli-mcp
+
 ## [0.9.1](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-mcp@0.9.0...@done-coding/cli-mcp@0.9.1) (2026-11-27)
 
 **Note:** Version bump only for package @done-coding/cli-mcp
