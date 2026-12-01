@@ -1,0 +1,64 @@
+# ============================================================
+# 工作流名称：Check
+# 触发条件：推送到 master，或有合并请求（PR）时
+# 核心流程：装环境 → 按锁文件装依赖 → 列出随包发布依赖的许可证（只打印）→ pnpm check
+# 只改 Markdown（文档与规则文件）的提交不触发，见 paths-ignore
+# 与发版工作流 oidc-release.yml 相互独立
+# ============================================================
+
+name: Check
+
+on:
+  push:
+    branches:
+      - master
+    paths-ignore:
+      - "**/*.md"
+  pull_request:
+    paths-ignore:
+      - "**/*.md"
+
+# ------------------------------------------------------------
+# 版本与发版工作流 oidc-release.yml 的 env 保持一致：
+# 发版实际使用 Node 22 与 pnpm 10.33.0
+# ------------------------------------------------------------
+env:
+  NODE_VERSION: "22"
+  PNPM_VERSION: "10.33.0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # 只打印，不影响结果：随包发布的是各包 dependencies，--prod 只列这些
+      - name: List licenses of published dependencies
+        continue-on-error: true
+        run: pnpm licenses list --prod
+
+      # lint、全部构建、治理检查与全部测试
+      - name: Check
+        run: pnpm check
