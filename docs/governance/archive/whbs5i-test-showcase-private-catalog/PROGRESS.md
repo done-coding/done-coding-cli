@@ -16,14 +16,14 @@ after: ""
 | 项 | 达标标准 | 状态 | 交付 sha |
 | --- | --- | --- | --- |
 | 1. `pnpm test` 跑到 `apps/showcase` 的用例；`check`、文档同步 | `pnpm test` 退 0、通过 959 条（改前 904）；展示应用一条断言改坏时 `pnpm test` 非 0、还原后 0；`pnpm check` 退 0；治理检查通过 | 已完成 | 6eff7f1 |
-| 2. 发布内容不再出现私有包系列（新分支，不合进 master） | 分支上 `git grep -lIE 'done-creating\|done_creating' -- packages apps` 为空；有用例证明虚构名字的非公共系列能经注册表或配置进入能力目录输出；`pnpm check` 退 0、不少于 959 条 | 已完成（分支 `feat/catalog-no-private-series`，未合进 master） | 36a1be0 |
+| 2. 发布内容不再出现私有包系列（新分支，不合进 master） | 分支上按该非公共系列名（含连字符、下划线两种写法）对 `packages`、`apps` 做 `git grep -lIE` 输出为空；有用例证明虚构名字的非公共系列能经注册表或配置进入能力目录输出；`pnpm check` 退 0、不少于 959 条 | 已完成（分支 `feat/catalog-no-private-series`，未合进 master） | 36a1be0 |
 
 ## 进度
 
 - 第一件，改前：`pnpm test` 退 0、通过 904 条；把 `apps/showcase/publish.test.mjs` 第 166 行断言改坏后 `pnpm test` 仍退 0（标准不成立）。
 - 第一件，改后：根 `test` 改为 `lerna run test --stream -- --run && pnpm -F @done-coding/showcase test`；`check` 去掉末尾重复的 showcase test。断言改坏时 `pnpm test` 退 1（`1 failed | 54 passed`），还原后退 0、通过 959 条（约 48 秒）；`pnpm check` 退 0、959 条，构建后无脏文件。`test:changed` 经 pnpm 工作区本就能选中 `apps/showcase`，不用改。改了 `AGENTS.md`、`MODULES.md` 里「`pnpm test` 不含 `apps/showcase`」「check 另跑 showcase test」的说法。
 
-- 第二件，改前：`git grep -lIE 'done-creating|done_creating' -- packages apps` 命中 `packages/cli-skills/skills/done-coding-catalog/SKILL.md`、`packages/harness/README.md`、`packages/harness/src/core/catalog.ts`；测试里的非公共系列用的是仿照该系列起的 `@acme-creating`。
+- 第二件，改前：按该系列名 grep `packages`、`apps` 命中 `packages/cli-skills/skills/done-coding-catalog/SKILL.md`、`packages/harness/README.md`、`packages/harness/src/core/catalog.ts`；测试里的非公共系列用的是仿照该系列起的作用域名。
 - 第二件，改后（分支上）：上面的 grep 输出为空、退 1。能力目录新增「额外来源」配置（`~/.done-coding/harness/catalog/config.json`，`DC_HARNESS_CATALOG_CONFIG` / `--config` 可改；`sources[]` = 作用域 + 可选源 / 包名 / 系列名），未配置时行为不变；注册表那条路不变（本就收任意名字的本机仓）。新增 3 条用例：虚构的 `@nimbus-works` 经配置进入目录输出、公共部分与不配置时逐项相等、`--offline` 不读额外来源；没写 repository 时的系列归属；配置文件缺省缺失 / 显式缺失 / 格式错误。注册表一条路由已有用例覆盖，夹具改用虚构的 `@orbit-lab`。harness 81 例、cli-skills 16 例全过；harness eslint 无错误（剩 8 条警告都在未改的文件里）；`pnpm check` 退 0、通过 962 条，构建后无脏文件。实跑构建后的 `dc-harness catalog`：`--offline --config` 提示额外来源未读；`--config` 指向不存在 / 格式错误的文件退 1 并写明原因；源不通时 `--check` 列出该作用域的读取失败并退 1。
 - 切回 master 后重建了 harness 产物（`gov:lists` / `gov:check` 用的是它），未带分支代码。
 
