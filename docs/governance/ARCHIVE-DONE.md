@@ -3,7 +3,7 @@
 > 文档定位：快照型清单 · **[MUST] 由 `scripts/governance-lists.py` 重生成，[MUST NOT] 手工维护**
 > 归档目录 [MUST] 只留 `PROGRESS.md`（条目正文交付时删除）。
 
-共 **47** 个已交付批次。
+共 **48** 个已交付批次。
 
 | 批次 | 所涉领域 | 交付记录 |
 |---|---|---|
@@ -44,6 +44,7 @@
 | `r58lj4-release-prep-2026-11-20` | showcase | [PROGRESS](archive/r58lj4-release-prep-2026-11-20/PROGRESS.md) |
 | `r8m2qx-issue-home-tilde` | harness | [PROGRESS](archive/r8m2qx-issue-home-tilde/PROGRESS.md) |
 | `s12mli-development-rules-migrate` | harness | [PROGRESS](archive/s12mli-development-rules-migrate/PROGRESS.md) |
+| `s680aq-component-04x-upgrade-notice` | component | [PROGRESS](archive/s680aq-component-04x-upgrade-notice/PROGRESS.md) |
 | `v4g0vc-issue-by-user-request` | harness | [PROGRESS](archive/v4g0vc-issue-by-user-request/PROGRESS.md) |
 | `v6jcsk-create-template-config` | create | [PROGRESS](archive/v6jcsk-create-template-config/PROGRESS.md) |
 | `whbs5i-test-showcase-private-catalog` | harness · showcase | [PROGRESS](archive/whbs5i-test-showcase-private-catalog/PROGRESS.md) |
