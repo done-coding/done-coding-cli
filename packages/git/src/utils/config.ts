@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2025-06-29 23:15:27
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-01 17:47:55
- */
 import {
   lookForParentTarget,
   decryptAES,

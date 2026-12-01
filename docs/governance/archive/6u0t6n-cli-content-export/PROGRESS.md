@@ -74,7 +74,7 @@ after: ""
 | `packages/harness/node_modules/.bin/vitest run --root apps/showcase --maxWorkers=1 --minWorkers=1` | 首轮 1（模块未创建，不能作为有效红灯）；增加占位实现后 1（13 项按未实现失败）；实现后 0（13/13） |
 | `node node_modules/vitest/vitest.mjs run --root apps/showcase --maxWorkers=1 --minWorkers=1 --cache=false` | 非包目录用例先 1（13 过/1 败），修复后 0（14/14）；追加回滚用例及格式化后最终 0（15/15） |
 | `node apps/showcase/export.mjs` | 首轮 1（误识别 packages/.done-coding）；修复后及最终重建均 0，17 篇，版本 0.23.3 |
-| `NODE_PATH=../done-coding-forge/node_modules node ../done-coding-forge/node_modules/eslint/bin/eslint.js --resolve-plugins-relative-to ../done-coding-forge/node_modules apps/showcase/export.mjs apps/showcase/export.test.mjs` | 初次 1（回调超 3 参数）；改用 rest 参数后最终 0，无放宽规则 |
+| 借用另一个仓已装的 eslint 与插件，对 `apps/showcase/export.mjs`、`apps/showcase/export.test.mjs` 跑 eslint | 初次 1（回调超 3 参数）；改用 rest 参数后最终 0，无放宽规则 |
 | `node ../done-coding.github.io/node_modules/prettier/bin/prettier.cjs --check apps/showcase README.md 'packages/*/README.md' package.json pnpm-workspace.yaml docs/governance/modules/showcase` | 1，格式差异含未改动的 harness README；仅对本批改动文件执行 --write（0），未扩大修改 harness |
 | `node ../done-coding.github.io/node_modules/prettier/bin/prettier.cjs --check apps/showcase README.md packages/{cc-switch,cli-skills,cli,component,config,create,dex,extract,generator,git,inject,mcp,publish,template,utils}/README.md package.json pnpm-workspace.yaml docs/governance/modules/showcase` | 最终 0，全部匹配文件格式通过（实跑时列表逐项展开） |
 | `node --input-type=module`（stdin 内联独立产物核验） | 0；枚举文件、检查导航目标与相对文档链接、读取 private/bin/lerna 范围，结果保存在 `test-results/showcase/verification.json` |

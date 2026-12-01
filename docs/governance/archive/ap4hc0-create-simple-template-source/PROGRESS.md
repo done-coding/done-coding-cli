@@ -3,7 +3,7 @@ id: ap4hc0
 title: create 本机模板来源还原为简单流程，去掉 template.lock
 modules: [create]
 created: 2026-11-27
-source: 用户 2026-11-27 会话内定（「项目脚手架读取模板列表看配置 不要节外生枝 弄的很复杂」）；issue xe4f1g、7xqj4i（from blueprint）一并结掉
+source: 用户 2026-11-27 会话内定（「项目脚手架读取模板列表看配置 不要节外生枝 弄的很复杂」）；issue xe4f1g、7xqj4i（来自跨仓协调会话）一并结掉
 after: ""
 ---
 
@@ -55,10 +55,10 @@ create 的流程：拉取模板列表 → 选择模板 → 模板放到临时目
 - 未跑（重任务，待批准）：create build、包内全部 vitest（`noninteractive.e2e` 依赖 `es/` 构建产物）、`eslint .`；cli-skills / mcp vitest。
 - 发现未处理：`packages/template/src/index.ts` 注释仍写「secret key」，属 template 包，改注释会让 lerna 给该包定版，未动。
 
-- 2026-11-27：重任务申请已发总协调 blueprint-3a，回复「已转用户、暂未放行」；该会话今后不再协调 done-coding-* 事务（用户将另开专门会话）。放行须用户本人在本会话确认，之前保持 85dceae 现状。
+- 2026-11-27：重任务申请已发总协调会话，回复「已转用户、暂未放行」；该会话今后不再协调 done-coding-* 事务（用户将另开专门会话）。放行须用户本人在本会话确认，之前保持 85dceae 现状。
 
 ### 全量检查（2026-11-28，用户 11-27 会话内批准）
 
-- 经 `blueprint/tools/heavy-lock.sh` 跑（本会话按用户批准登记 utility 许可 2 次）：create `build` 退 0；create `vitest run` 7 文件 52 例全过（含 `noninteractive.e2e`）；create `eslint .` 退 0；cli-skills vitest 3 文件 16 例全过；mcp `vitest run` 3 文件 28 例全过。
+- 经跨仓的重任务锁脚本跑（本会话按用户批准登记 utility 许可 2 次）：create `build` 退 0；create `vitest run` 7 文件 52 例全过（含 `noninteractive.e2e`）；create `eslint .` 退 0；cli-skills vitest 3 文件 16 例全过；mcp `vitest run` 3 文件 28 例全过。
 - 插曲：cli-skills 的 `test` 脚本是不带 `run` 的 `vitest`（监听模式），用例 22:29 已全过但进程不退出，空占锁约 2.5 小时，mcp 因此未开跑；发现后停掉、mcp 另登 1 次许可补跑。cli-skills `test` 脚本与 create / mcp 不一致（未改，属该包脚本，另议）。
 

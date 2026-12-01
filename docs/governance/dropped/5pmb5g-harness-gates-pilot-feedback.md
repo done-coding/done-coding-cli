@@ -2,12 +2,12 @@
 id: 5pmb5g
 title: dc-harness 三闸：未跟踪的新文件不被检查（恒绿）；另有方向、__all__、骨架 public 分测试、读数口径、测试归位五点
 created: 2026-11-16
-from: business-chat-studio
+from: 一个使用方仓
 dropped: 用户 2026-11-29 决定整批废弃：此前由各会话自行投递的 issue 不再处理（该投递方式已停用）；未逐条判定是否成立，需要时由用户重新点名提出
 dropped_at: 2026-11-29
 ---
 
-business-chat-studio 按 blueprint 0044 做后端领域公开入口试点（批次 icqo79、n9015i）时，用分支 `feat/harness-mechanical-gates`（67f1016，取 49cd746 的 `packages/harness` 本机构建）的归属 / 引用 / 缺口表三闸，发现以下问题。按严重程度排。完整处理表与探针输出见该仓 `docs/governance/records/n9015i-backend-public-entries.md`。
+一个使用方仓按跨仓决策 0044 做后端领域公开入口试点时，用分支 `feat/harness-mechanical-gates`（67f1016，取 49cd746 的 `packages/harness` 本机构建）的归属 / 引用 / 缺口表三闸，发现以下问题。按严重程度排。完整处理表与探针输出记在该仓的批次记录里。
 
 > 分诊记录（2026-11-17，总协调转达用户规矩）：ⓐⓕ 拆为 `sab3rz`、ⓒ 拆为 `skdlm9`、ⓓ 并入 `rhfv9v`，均进批次 `0kmyf7`；本条只留 ⓑⓔ（新功能各 2 次，未满三次留收件箱）。
 

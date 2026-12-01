@@ -9,7 +9,7 @@ after: ""
 
 # generator 消费侧修复
 
-三条均来自 done-creating-ledger 批次 kkh0cn 的生成读数。7ssnjg 最急：修好后由用户走发版。
+三条均来自一个使用方仓某批次的生成读数。7ssnjg 最急：修好后由用户走发版。
 
 ## 任务
 
@@ -25,7 +25,7 @@ after: ""
 
 - 分支：从 master 切 `fix/generator-create-consumer`，整串提交在此分支，交付后切回 master；不叠分支、不用 worktree。push、合并、发版由用户执行。
 - 共享骨架独占（本批声明）：`pnpm-lock.yaml`（7ssnjg 改 generator 依赖声明），锁文件只用 CI 同版本 pnpm 10.33.0 更新。
-- 本机重任务约束（blueprint snapshot）：同一时间只跑一个重任务，测试按改动范围跑，全量只在归档前跑一次。
+- 本机重任务约束（跨仓快照）：同一时间只跑一个重任务，测试按改动范围跑，全量只在归档前跑一次。
 - 显式 pathspec 提交；门禁提交后再复跑一次。
 
 ## 进度

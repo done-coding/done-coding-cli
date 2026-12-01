@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2026-02-03 19:57:36
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-08 16:16:59
- */
 import type { ProcessCustomEvent } from "@/_event";
 import { PROCESS_EVENT_NAME_MAP } from "@/_event";
 import { DONE_CODING_PROCESS_CREATE_BY_HIJACK_PRESET_JSON_KEY } from "@/const";

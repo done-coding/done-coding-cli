@@ -6,7 +6,7 @@ title: generator tree check 比对的模块模板没有版本锁定，分不清�
 created: 2026-11-16
 modules: [generator]
 parent: ""
-from: done-creating-analysis
+from: 一个使用方仓
 ---
 
 ## 现象
@@ -31,4 +31,4 @@ from: done-creating-analysis
 - manifest 记录生成时的模板来源与版本（如 template-hub 提交号或包版本、碎片内容哈希）；
 - `tree check` 默认按 manifest 记录的版本比对（区分「生成物被手改」与「模板有新版本」两类结果），另给一个显式选项比对当前模板以发现可升级项。
 
-发现于 done-creating-analysis 批次 62pgut（readings-admin 收拢到 done-coding）。
+发现于一个使用方仓把管理端收拢到 done-coding 的批次。

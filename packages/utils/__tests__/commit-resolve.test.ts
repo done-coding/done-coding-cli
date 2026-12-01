@@ -30,7 +30,7 @@ describe("getGitLastCommitInfo：提交者与用户名拼音", () => {
 
   // 期望值为 pinyin@2.11.2（STYLE_NORMAL、不分词、不取多音）的实测输出，更换实现时须保持一致
   it.each([
-    ["苏鹏飞", "supengfei"],
+    ["林知远", "linzhiyuan"],
     ["单雄信", "danxiongxin"],
     ["曾国藩", "zengguofan"],
     ["长孙无忌", "changsunwuji"],

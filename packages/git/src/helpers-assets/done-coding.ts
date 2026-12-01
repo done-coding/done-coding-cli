@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2025-06-18 20:46:25
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-01 17:47:16
- */
 import { cloneHandler } from "@/handlers";
 import { GitPlatformEnum } from "@/types";
 import { getGitUsernameForm, getPlatformForm } from "@/utils";

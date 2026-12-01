@@ -3,7 +3,7 @@ id: avrgue
 title: generator 拒写输出去调用栈与参数写法统一；配方 format 支持 ruff
 modules: [generator]
 created: 2026-11-17
-source: 总协调 2026-11-17 按用户规矩过 cli 收件箱（blueprint `reviews/2026-11-17-forge-cli-inbox-triage.md`）；溯源 次级车道 › 已发布工具可用 › cli 收件箱
+source: 总协调 2026-11-17 按用户规矩过 cli 收件箱（跨仓评审记录，2026-11-17）；溯源 次级车道 › 已发布工具可用 › cli 收件箱
 after: 0kmyf7
 ---
 

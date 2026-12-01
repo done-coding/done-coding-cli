@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2026-02-07 19:21:19
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-08 12:40:22
- */
 import { execSyncHijack } from "@/process";
 /** 远程仓库信息 */
 export interface GitRemoteInfo {

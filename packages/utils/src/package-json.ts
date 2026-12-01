@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2025-06-25 22:49:38
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-01 17:38:19
- */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import _merge from "lodash.merge";

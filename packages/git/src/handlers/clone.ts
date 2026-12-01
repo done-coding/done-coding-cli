@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2025-06-21 18:36:43
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-08 12:38:19
- */
 import type {
   CliHandlerArgv,
   CliInfo,

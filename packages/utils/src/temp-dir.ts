@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2026-01-24 13:52:35
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-01 17:38:35
- */
 import { assetIsExits, removeAsset } from "@/file-operate";
 import { outputConsole } from "@/env-config";
 /**

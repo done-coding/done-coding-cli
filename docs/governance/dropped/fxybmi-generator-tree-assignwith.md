@@ -1,12 +1,12 @@
 ---
-dropped: 已修复：cli-generator 0.5.0 起钉 lodash.template 4.5.0；2026-11-17 核实全局 done-coding 0.24.2 自带 generator 0.6.0、只装 lodash.template 4.5.0，在 done-creating-ledger 用全局 done-coding 跑两份含渲染碎片的配方 tree check 均无漂移
+dropped: 已修复：cli-generator 0.5.0 起钉 lodash.template 4.5.0；2026-11-17 核实全局 done-coding 0.24.2 自带 generator 0.6.0、只装 lodash.template 4.5.0，在一个使用方仓用全局 done-coding 跑两份含渲染碎片的配方 tree check 均无漂移
 dropped_at: 2026-11-17
 id: fxybmi
 title: 全局 done-coding 0.23.3 的 generator tree 渲染碎片时报 assignWith is not defined
 created: 2026-11-13
 modules: [generator]
 parent: ""
-from: done-coding-template-hub
+from: 上游模板仓
 ---
 
 ## 现象
@@ -26,7 +26,7 @@ ReferenceError: assignWith is not defined
 ## 复现
 
 1. 全局装 `done-coding` 0.23.3（`done-coding generator --version` 显示 0.3.0）。
-2. 在任一带 forge tree 配方的消费仓（例如 `done-creating-ledger`）仓根执行：
+2. 在任一带 forge tree 配方的消费仓仓根执行：
    `done-coding generator tree check --recipe .done-coding/generator/assemble/recipes/ledger-facts-detail.json5 --against worktree`
 3. 输出 `assignWith is not defined`，退出。
 4. 同一仓、同一配方用 `npx -y @done-coding/cli-generator@0.4.0 tree check --recipe … --against worktree` 正常，报「无漂移」。

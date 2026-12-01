@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2026-01-11 09:28:42
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-08 12:41:50
- */
 import { outputConsole } from "@/env-config";
 import { xPrompts } from "@/prompts";
 import { execSyncHijack } from "@/process";

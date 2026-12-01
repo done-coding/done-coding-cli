@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2025-06-21 15:08:45
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-01-30 19:10:38
- */
 import { defineConfig } from "vite";
 import path from "node:path";
 import dts from "vite-plugin-dts";

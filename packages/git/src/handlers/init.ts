@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2026-02-07 19:21:19
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-08 12:38:10
- */
 import type { ArgumentsCamelCase, SubCliInfo } from "@done-coding/cli-utils";
 import { InitTypeEnum, SubcommandEnum, type InitOptions } from "@/types";
 import {

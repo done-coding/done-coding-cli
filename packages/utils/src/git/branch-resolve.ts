@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2025-06-21 19:27:13
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-08 12:41:28
- */
 import { outputConsole } from "@/env-config";
 import { execSyncHijack } from "@/process";
 

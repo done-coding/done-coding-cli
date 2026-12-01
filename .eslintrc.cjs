@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2025-04-19 13:54:04
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-08 12:36:30
- */
 module.exports = {
   root: true,
   extends: ["alloy", "alloy/typescript"],

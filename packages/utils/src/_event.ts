@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2026-02-03 19:57:31
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-05 21:43:42
- */
 import type prompts from "prompts";
 import { outputConsole } from "./env-config";
 

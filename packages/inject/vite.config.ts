@@ -1,10 +1,3 @@
-/*
- * @Description  : 打包配置
- * @Author       : supengfei
- * @Date         : 2025-06-24 23:40:23
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-01-30 19:10:20
- */
 import { defineConfig } from "vite";
 import path from "node:path";
 import dts from "vite-plugin-dts";

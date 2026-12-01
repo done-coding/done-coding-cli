@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2025-06-28 20:11:02
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-01 17:45:53
- */
 import type { OutputModeEnum } from "@/types";
 import { outputConsole } from "@done-coding/cli-utils";
 

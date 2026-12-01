@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2026-01-23 23:09:08
- * @LastEditors  : JustSoSu
- * @LastEditTime : 2026-04-14 15:44:31
- */
 import { FormNameEnum } from "./formNameEnum";
 
 export * from "./formNameEnum";

@@ -34,7 +34,7 @@ after: ""
 
 首轮验证：harness eslint / test（39 例）/ build 全 0；cli-skills eslint / test（15 例）/ build 全 0；gov:check 0。构建有现存 API Extractor TypeScript 版本提示及 cli-skills URL 构建提示，不影响退出码。
 
-三仓首轮只读实跑：本仓 0、template-hub 0，均单行 ✅；admin 1，AGENTS.md 实际 24139 B / root 16384 B / 超出 7755 B（证明预算生效）。admin 原已有 apps/reference/src/components.d.ts 与 done-coding-admin-monorepo.code-workspace 改动，不处理。
+三仓首轮只读实跑：本仓 0、template-hub 0，均单行 ✅；admin 1，AGENTS.md 实际 24139 B / root 16384 B / 超出 7755 B（证明预算生效）。admin 原已有 apps/reference/src/components.d.ts 与工作区文件改动，不处理。
 
 实现边界：跟踪文件取工作树当前字节（不取暂存内容）；未跟踪 CLAUDE 不算有效交付；无同级 AGENTS 的 CLAUDE 单行纯导入允许保留；exclude 用 Git glob（不新引匹配库）。AGENTS 软链及失踪跟踪文件显式报错，避免绕过预算；纯只读扫描无需写盘权限。
 
@@ -50,4 +50,4 @@ after: ""
 
 提交阻塞（已按要求重试）：两次在默认沙箱执行显式路径 `git add -- <本批 15 个文件>`，均退出 128：`fatal: Unable to create .../.git/index.lock: Operation not permitted`。未请求沙箱豁免、未绕过沙箱、未执行 commit，HEAD 仍 3a2c9d5。继续所需最小条件：当前沙箱获准写本仓 .git；届时用显式 pathspec `git commit -F <msg> -- <本批路径>`，提交正文中文 conventional commit `feat(harness): 新增指令预算与兼容入口闸`，末行 `Co-Authored-By: Codex <noreply@openai.com>`。取得 sha 后补交付表，仍不做归档。
 
-Claude 复核（2026-10-25）：读核心实现（链路累加的前缀判定、软链拒绝、CLAUDE.md 判定）无问题；独立重跑 harness 39 / cli-skills 15 例、eslint、build、gov:check 均退 0；mani 七仓实跑：cli / plugins / template-hub 全过；admin 根超预算（预期）；dotfiles 报 home/ 下全局指令（属全局层，应在该仓配 exclude）；aigc-next 迁移进行中子层超限、`.claude/skills/` 第三方 skill 应排除；.sessions 发现 `.VMOS/CLAUDE.md` 正文未迁（新发现，待处理）。Codex 沙箱写 .git 被拒，由 Claude 以显式 pathspec 代为提交。
+Claude 复核（2026-10-25）：读核心实现（链路累加的前缀判定、软链拒绝、CLAUDE.md 判定）无问题；独立重跑 harness 39 / cli-skills 15 例、eslint、build、gov:check 均退 0；mani 七仓实跑：cli / plugins / template-hub 全过；admin 根超预算（预期）；dotfiles 报 home/ 下全局指令（属全局层，应在该仓配 exclude）；另一个仓迁移进行中子层超限、`.claude/skills/` 第三方 skill 应排除；还有一个仓发现 `.VMOS/CLAUDE.md` 正文未迁（新发现，待处理）。Codex 沙箱写 .git 被拒，由 Claude 以显式 pathspec 代为提交。

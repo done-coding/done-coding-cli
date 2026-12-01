@@ -3,7 +3,7 @@ id: g4p7sa
 title: create 本地模板仓默认分支不再信本地过期的 origin/HEAD
 modules: [create]
 created: 2026-11-17
-source: issue 856xd7（from blueprint）；总协调 2026-11-17 按用户新定规矩（done-coding 各仓缺陷直接下发）派单
+source: issue 856xd7（来自跨仓协调会话）；总协调 2026-11-17 按用户新定规矩（done-coding 各仓缺陷直接下发）派单
 after: ""
 ---
 

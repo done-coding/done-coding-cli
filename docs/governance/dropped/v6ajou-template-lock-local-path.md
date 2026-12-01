@@ -2,14 +2,14 @@
 id: v6ajou
 title: create 生成的 template.lock.json 记录本机模板仓绝对路径
 created: 2026-11-28
-from: blueprint
+from: 跨仓协调会话
 dropped: 用户 2026-11-29 决定整批废弃：此前由各会话自行投递的 issue 不再处理（该投递方式已停用）；未逐条判定是否成立，需要时由用户重新点名提出
 dropped_at: 2026-11-29
 ---
 
 ## 现象
 
-用 `create-done-coding` 从模板建出的前端成员，`.done-coding/template.lock.json` 的 `template` 与 `url` 两个字段记的是建项目那台机器上模板仓的本机绝对路径，`remoteUrl` 才是远端地址。下游 7 个仓的前端都是这样（例：`template`、`url` 为本机 `…/done-coding-template-hub`，`remoteUrl` 为 `git@gitee.com:done-coding/done-coding-template-hub.git`，另记 `directory`、`branch`、`commit`）。
+用 `create-done-coding` 从模板建出的前端成员，`.done-coding/template.lock.json` 的 `template` 与 `url` 两个字段记的是建项目那台机器上模板仓的本机绝对路径，`remoteUrl` 才是远端地址。下游 7 个仓的前端都是这样（例：`template`、`url` 为本机上模板仓检出目录的绝对路径，`remoteUrl` 为模板仓在 gitee 上的 git 地址，另记 `directory`、`branch`、`commit`）。
 
 ## 为什么是问题
 

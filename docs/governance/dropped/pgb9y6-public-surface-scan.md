@@ -2,7 +2,7 @@
 id: pgb9y6
 title: check 增加公开仓的内部信息扫描
 created: 2026-11-25
-from: blueprint
+from: 跨仓协调会话
 dropped: 用户 2026-11-29 决定整批废弃：此前由各会话自行投递的 issue 不再处理（该投递方式已停用）；未逐条判定是否成立，需要时由用户重新点名提出
 dropped_at: 2026-11-29
 ---

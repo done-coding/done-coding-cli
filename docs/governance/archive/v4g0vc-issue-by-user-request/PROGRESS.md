@@ -1,13 +1,13 @@
 ---
 id: v4g0vc
-title: 提 issue 须由用户明确要求；发布内容不再引用私有仓 blueprint（补登记）
+title: 提 issue 须由用户明确要求；发布内容不再引用私有仓（补登记）
 modules: [harness]
 created: 2026-11-29
 source: 用户 2026-11-29 要求（「issue 必须由用户明确要求并指名目标仓才能提，会话不得自行投递」）；两笔改动当时未立批次直接提交，本单为事后补登记
 after: ""
 ---
 
-# 提 issue 须由用户明确要求；发布内容不再引用私有仓 blueprint
+# 提 issue 须由用户明确要求；发布内容不再引用私有仓
 
 ## 说明
 
@@ -16,15 +16,15 @@ after: ""
 ## 目标
 
 - 已发布的 skill 不再指示会话自行给别的仓提 issue：缺口记进缺口表并告诉用户，用户指名目标仓时才提；未提时缺口表 issue 一列写「未提」。
-- 公开发布的 skill、README、源码注释里不出现「blueprint 0041」这类本机私有仓的决定编号。
+- 公开发布的 skill、README、源码注释里不出现「<私有仓名> 0041」这类本机私有仓的决定编号。
 
 ## 任务
 
 | 项 | 状态 | 交付 sha |
 | --- | --- | --- |
 | `done-coding-catalog`、`cli-harness` 两个 skill 改写提 issue 的条件 | 已完成并验证 | 22e5ed1 |
-| 去掉对 blueprint 的引用：上述两个 skill、`packages/harness/README.md`、`packages/harness/src/core/seams.ts`、`packages/harness/__tests__/code-gates.test.ts`（各 1 行） | 已完成并验证 | 82ac6a3 |
-| 核对两笔 diff：确认 `seams.ts` 与测试文件改的只是注释 / 文字，不影响判定 | 已完成：`seams.ts` 只改 JSDoc；测试夹具标题改后缀，标题正则允许后接说明，测试仍过；`git grep blueprint -- packages` 已无命中（CHANGELOG 除外） | 22e5ed1 · 82ac6a3 |
+| 去掉对私有仓的引用：上述两个 skill、`packages/harness/README.md`、`packages/harness/src/core/seams.ts`、`packages/harness/__tests__/code-gates.test.ts`（各 1 行） | 已完成并验证 | 82ac6a3 |
+| 核对两笔 diff：确认 `seams.ts` 与测试文件改的只是注释 / 文字，不影响判定 | 已完成：`seams.ts` 只改 JSDoc；测试夹具标题改后缀，标题正则允许后接说明，测试仍过；按私有仓名 `git grep` `packages` 已无命中（CHANGELOG 除外） | 22e5ed1 · 82ac6a3 |
 | 所涉包检查：harness、cli-skills 的 eslint、包内 test、build | 已完成：eslint 两包 `src` 及改动的测试文件退 0；harness 78 例、cli-skills 16 例全过；两包 build 过，构建后工作树干净 | 本归档 commit |
 | 刷新 `modules/harness/SNAPSHOT.md` 与上层 `SNAPSHOT.md` 对应行（如有需要） | 已完成：harness 快照补 skill 提 issue 条件、测试数 71→78；上层 harness 行补一句 | 本归档 commit |
 | 归档本批，`pnpm gov:lists` / `gov:check` 通过 | 已完成 | 本归档 commit |

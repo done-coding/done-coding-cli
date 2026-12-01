@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2025-06-28 20:10:39
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-01 17:45:56
- */
 import type { CompileOptions } from "@/types";
 import { outputConsole } from "@done-coding/cli-utils";
 import fs from "node:fs";

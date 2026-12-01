@@ -20,8 +20,8 @@ after: ""
 
 算问题的：
 
-- 点名本机其他仓的目录名（`done-coding-*`、`done-creating-*`、`business-*`），或用「总协调」「blueprint」及其决定编号、端口段表作依据。
-- 本机路径：`~/Documents/code/…`、`../<别的仓>` 这类写法，包括代码里的缺省值。
+- 点名本机其他仓的目录名，或用「总协调」、跨仓的决策记录及其决定编号、端口段表作依据。
+- 本机路径：家目录下的代码目录、`../<别的仓>` 这类写法，包括代码里的缺省值。
 - 规则里要求本仓会话去别的仓做事（提 issue、改文件、要回执）。
 
 不算问题的：
@@ -46,11 +46,7 @@ after: ""
 
 ## 验收
 
-- 下面的命令在排除「不处理」的目录后，剩下的每一处命中都在本单「进度」里有一句理由：
-
-  ```bash
-  git grep -InE 'blueprint|总协调|Documents/code|\.\./done-(coding|creating)-|done-creating-[a-z]|business-[a-z]+-(studio|steward|patrol)|done-coding-(forge|request|schema|x|config-ui|showcase|agent-plugins|template-hub)'
-  ```
+- 用 `git grep -InE` 查四类写法：「总协调」与跨仓决策记录的名字、本机代码目录路径、以 `../` 指向别的仓的相对路径、本机其他仓的目录名。排除「不处理」的目录后，剩下的每一处命中都在本单「进度」里有一句理由。
 
 - 本仓规则要求的治理检查与所涉部分自身的检查通过；跑了哪些、没跑哪些及原因写进「进度」。
 
@@ -64,7 +60,7 @@ after: ""
 
 | 项 | 状态 | 交付 sha |
 | --- | --- | --- |
-| `scripts/regress-hub.mjs`：模板仓目录只认 `DC_TEMPLATE_HUB`，没给时报错并说明；去掉缺省的 `../done-coding-template-hub` | 已完成；根 `AGENTS.md` 对 `pnpm test:hub` 的说明同步 | 7fb9894 |
+| `scripts/regress-hub.mjs`：模板仓目录只认 `DC_TEMPLATE_HUB`，没给时报错并说明；去掉指向相邻模板仓目录的缺省值 | 已完成；根 `AGENTS.md` 对 `pnpm test:hub` 的说明同步 | 7fb9894 |
 | 现行文档：`docs/BUSINESS_SNAPSHOT.md`、`packages/cli-skills/docs/BUSINESS_SNAPSHOT.md`、`packages/harness/README.md`、`docs/governance/modules/harness/SNAPSHOT.md` | 已完成 | 5d0df6a |
 | `packages/cli-skills/scripts/plugin-manifests.mjs` 注释里点名市场目录仓的那一句 | 已完成 | 5d0df6a |
 | 需求池条目 `kcxpp3` | 已完成：改写为需求本身，需求仍成立，留池 | cc2d44a |
@@ -84,11 +80,11 @@ after: ""
 
 ### 执行记录（2026-11-29）
 
-- 开工重扫：验收命令命中与立单时一致。另用更宽的词（`dotfiles|template-hub|\.harness/|gates\.py|governance-lists|done-coding-admin|端口段|兄弟仓|兄弟目录|本机仓`）补扫，结果见下面「留着的」。
-- 核实公开性（未登录访问）：`github.com/done-coding/done-coding-agent-plugins` 返回 200，是公开仓；模板仓在 gitee 公开（`gitee.com/api/v5/repos/done-coding/done-coding-template-hub` 返回 200），在 GitHub 上没有（404）；`github.com/done-coding/done-coding-forge` 返回 404。
+- 开工重扫：验收命令命中与立单时一致。另用更宽的词（`dotfiles|template-hub|\.harness/|gates\.py|governance-lists|端口段|兄弟仓|兄弟目录|本机仓`，外加旧管理端仓的名字）补扫，结果见下面「留着的」。
+- 核实公开性（未登录访问）：`github.com/done-coding/done-coding-agent-plugins` 返回 200，是公开仓；模板仓在 gitee 公开（gitee 接口返回 200），在 GitHub 上没有（404）；forge 仓在 GitHub 上返回 404。
 - `7fb9894`：`scripts/regress-hub.mjs` 只认 `DC_TEMPLATE_HUB`。实测：未设 → 退 2 并提示要设成模板仓检出根目录；设成不存在的目录 → 退 2 并提示检查；设成本机模板仓检出 → 正常执行 `assemble check --all`，退 1，原因是该检出工作树里有未提交改动（`fragments/admin-app-vue3/` 下等）引起的漂移，与本批无关。
 - `5d0df6a`：插件市场在叙述里不再点名，只留公开的安装命令与链接；harness README 示例仓名换成 `acme-kit` / `my-templates` / `my-config`；harness 快照去掉 `~/.dotfiles` 路径和依赖别的仓的现状描述。
-- `cc2d44a`：`kcxpp3` 去掉 `from: blueprint`、点名的仓、该仓提交号与本机路径，改写为需求本身；「check 领域表位置误报」那部分已有 `domains` 配置解决，在正文注明。
+- `cc2d44a`：`kcxpp3` 去掉来源字段里的仓名、点名的仓、该仓提交号与本机路径，改写为需求本身；「check 领域表位置误报」那部分已有 `domains` 配置解决，在正文注明。
 - 归档 commit：`modules/harness/README.md`、`docs/governance/README.md` 里的 `~/.claude/…` 本机路径改为说明是哪个生成器；上层 `SNAPSHOT.md` 的 harness 行补一句。
 - 本单 `modules` 补了 `showcase`：`packages/harness/README.md` 按 `MODULES.md` 属「根与各包 README」，归 showcase 领域。
 

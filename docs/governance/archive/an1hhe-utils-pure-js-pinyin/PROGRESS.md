@@ -32,6 +32,6 @@ after: ""
 - 仓外冒烟（pnpm 12.15.0，npmjs 源，`pnpm -r pack` 出 16 个 tarball，冒烟目录用 `overrides` 把所有 `@done-coding/*` 指向本地 tarball）：
   - cli-generator：`pnpm add` 退出码 0，无 IGNORED_BUILDS，解析 pinyin@4.0.0、无 nodejieba；`tree build` / `tree check` 退出码 0。
   - create-done-coding：`pnpm add` 退出码 0；用 gitee 公开模板 template-npm-common 非交互建项目，退出码 0，生成 `.done-coding/template.lock.json`。
-  - 打包后的 cli-utils 在真实 git 仓里调用 `getGitLastCommitInfo`：提交者「苏鹏飞」→ `supengfei`，用户名「单雄信」→ `danxiongxin`，与 v2 一致。
+  - 打包后的 cli-utils 在真实 git 仓里调用 `getGitLastCommitInfo`：提交者「林知远」→ `linzhiyuan`，用户名「单雄信」→ `danxiongxin`，与 v2 一致。
   - done-coding：`pnpm add` 仍退出码 1，余 `done-coding` 自身 postinstall、`@google/genai@1.52.0`（preinstall 为 echo）、`protobufjs@7.6.6`（postinstall），后两者经 cli-dex → `@earendil-works/pi-coding-agent` 引入。超出本批 utils 范围，另立 backlog 条目 d3f6t7。
 - 门禁（2026-11-11）：utils `vitest run` 31 例全过、`tsc --noEmit` 退 0、`eslint .` 退 0、`vite build` 退 0。

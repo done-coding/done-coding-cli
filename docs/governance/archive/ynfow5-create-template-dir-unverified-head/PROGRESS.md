@@ -3,7 +3,7 @@ id: ynfow5
 title: create 本地模板仓离线时默认分支按模板目录回落，缺目录报错点名分支
 modules: [create]
 created: 2026-11-20
-source: 总协调 2026-11-20 派单（business-code-studio 走查：注册表模板不写 branch，0.24.2 不传 -b 报「模板目录不存在」）；与 g4p7sa（issue 856xd7）同源，补其离线缺口
+source: 总协调 2026-11-20 派单（一个使用方仓走查：注册表模板不写 branch，0.24.2 不传 -b 报「模板目录不存在」）；与 g4p7sa（issue 856xd7）同源，补其离线缺口
 after: g4p7sa
 ---
 
@@ -28,7 +28,7 @@ after: g4p7sa
 ## 边界
 
 - 分支：与 g4p7sa 同一缺口，接在 g4p7sa 的 `fix/create-stale-origin-head` 上（该分支从 master `faea516` 切出；不叠分支）；push、合并、发版由用户执行（总协调转达不算发版授权）。
-- 只改本仓；template-hub、business-code-studio 只读。
+- 只改本仓；template-hub、该使用方仓只读。
 - 默认取远端默认分支、不取当前检出的设计（zsz54k）不变。（2026-11-27 更正：原写「用户定」有误，该设计是总协调 11-09 的建议，用户「按建议，cli 选 ⓐ」只选了承接的机器；该设计已由 ap4hc0 撤销。）
 
 ## 根因
@@ -69,4 +69,4 @@ after: g4p7sa
 ## 留给别处
 
 - 要在本机生效需发版（create 与主包 done-coding），由用户确认。
-- business-code-studio：修复后不配 `STUDIO_TEMPLATE_BRANCH` 也能取到模板，但取的是 `origin/master`（比本地 master 旧 148 个提交）；要用本地最新模板仍需 `-b master`（现有 `.env` 配置保留），或由 template-hub 推送 master。
+- 该使用方仓：修复后不配 `STUDIO_TEMPLATE_BRANCH` 也能取到模板，但取的是 `origin/master`（比本地 master 旧 148 个提交）；要用本地最新模板仍需 `-b master`（现有 `.env` 配置保留），或由 template-hub 推送 master。

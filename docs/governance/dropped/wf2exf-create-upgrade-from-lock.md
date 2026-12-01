@@ -6,12 +6,12 @@ title: create 没有按 template.lock.json 升级已生成应用的命令
 created: 2026-11-16
 modules: [create]
 parent: ""
-from: done-creating-asset
+from: 一个使用方仓
 ---
 
 ## 现象
 
-`done-coding create` 生成应用时写了 `.done-coding/template.lock.json`（模板仓、目录、提交、答案），但 CLI 没有按它把已生成的应用升级到模板新提交的命令。done-creating-asset 的 asset-admin 锁定 b3cb73b，template-hub 当前 9052c91，其间 7 笔提交改了 18 个文件；同步只能手工：按 lock 的答案用 `create` 重新生成到临时目录，逐文件比对后拷回，`main.ts` 等手改过的文件手工合并，再换 lock。
+`done-coding create` 生成应用时写了 `.done-coding/template.lock.json`（模板仓、目录、提交、答案），但 CLI 没有按它把已生成的应用升级到模板新提交的命令。一个使用方仓的管理端应用锁定 b3cb73b，template-hub 当前 9052c91，其间 7 笔提交改了 18 个文件；同步只能手工：按 lock 的答案用 `create` 重新生成到临时目录，逐文件比对后拷回，`main.ts` 等手改过的文件手工合并，再换 lock。
 
 ## 复现
 

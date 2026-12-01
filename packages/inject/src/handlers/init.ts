@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2025-06-24 23:02:01
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-01 17:44:11
- */
 import type { CliHandlerArgv, SubCliInfo } from "@done-coding/cli-utils";
 import { SubcommandEnum, type InitOptions } from "@/types";
 import {

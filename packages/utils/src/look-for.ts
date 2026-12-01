@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2025-05-31 19:29:11
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-02-01 17:38:09
- */
 import path from "node:path";
 import fs from "node:fs";
 import { safeCwd } from "@/safe-cwd";

@@ -3,7 +3,7 @@ id: 0kmyf7
 title: dc-harness 三闸试用反馈：未跟踪文件、Vue / Python 解析、失败汇总、已替换规则、导出列表与 public 使用方
 modules: [harness]
 created: 2026-11-17
-source: 总协调 2026-11-17 按用户规矩过 cli 收件箱（blueprint `reviews/2026-11-17-forge-cli-inbox-triage.md`）；溯源 次级车道 › 已发布工具可用 › cli 收件箱
+source: 总协调 2026-11-17 按用户规矩过 cli 收件箱（跨仓评审记录，2026-11-17）；溯源 次级车道 › 已发布工具可用 › cli 收件箱
 after: ""
 ---
 

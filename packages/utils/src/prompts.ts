@@ -1,10 +1,3 @@
-/*
- * @Description  :
- * @Author       : supengfei
- * @Date         : 2026-01-23 23:09:08
- * @LastEditors  : supengfei
- * @LastEditTime : 2026-04-01 11:18:17
- */
 import {
   getProcessCreateByHijackPresetInfo,
   outputConsole,
