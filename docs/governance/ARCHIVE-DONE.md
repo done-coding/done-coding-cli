@@ -3,7 +3,7 @@
 > 文档定位：快照型清单 · **[MUST] 由 `scripts/governance-lists.py` 重生成，[MUST NOT] 手工维护**
 > 归档目录 [MUST] 只留 `PROGRESS.md`（条目正文交付时删除）。
 
-共 **44** 个已交付批次。
+共 **45** 个已交付批次。
 
 | 批次 | 所涉领域 | 交付记录 |
 |---|---|---|
@@ -45,6 +45,7 @@
 | `s12mli-development-rules-migrate` | harness | [PROGRESS](archive/s12mli-development-rules-migrate/PROGRESS.md) |
 | `v4g0vc-issue-by-user-request` | harness | [PROGRESS](archive/v4g0vc-issue-by-user-request/PROGRESS.md) |
 | `v6jcsk-create-template-config` | create | [PROGRESS](archive/v6jcsk-create-template-config/PROGRESS.md) |
+| `whbs5i-test-showcase-private-catalog` | harness · showcase | [PROGRESS](archive/whbs5i-test-showcase-private-catalog/PROGRESS.md) |
 | `wugnnx-cli-harness-skeleton` | harness | [PROGRESS](archive/wugnnx-cli-harness-skeleton/PROGRESS.md) |
 | `x775xw-root-instructions-to-agents` | harness | [PROGRESS](archive/x775xw-root-instructions-to-agents/PROGRESS.md) |
 | `ynfow5-create-template-dir-unverified-head` | create | [PROGRESS](archive/ynfow5-create-template-dir-unverified-head/PROGRESS.md) |
