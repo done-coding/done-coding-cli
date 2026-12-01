@@ -3,12 +3,13 @@
 > 文档定位：快照型清单 · **[MUST] 由 `scripts/governance-lists.py` 重生成，[MUST NOT] 手工维护**
 > 归档目录 [MUST] 只留 `PROGRESS.md`（条目正文交付时删除）。
 
-共 **45** 个已交付批次。
+共 **46** 个已交付批次。
 
 | 批次 | 所涉领域 | 交付记录 |
 |---|---|---|
 | `0cja0o-generator-consumer-fixes` | generator | [PROGRESS](archive/0cja0o-generator-consumer-fixes/PROGRESS.md) |
 | `0kmyf7-harness-gate-feedback` | harness | [PROGRESS](archive/0kmyf7-harness-gate-feedback/PROGRESS.md) |
+| `1ygfjp-state-docs-check` | harness | [PROGRESS](archive/1ygfjp-state-docs-check/PROGRESS.md) |
 | `2fe6vf-test-home-isolation-skill-example` | generator · mcp | [PROGRESS](archive/2fe6vf-test-home-isolation-skill-example/PROGRESS.md) |
 | `2skbbw-harness-code-gates` | harness | [PROGRESS](archive/2skbbw-harness-code-gates/PROGRESS.md) |
 | `2yiwn1-release-force-publish` | showcase | [PROGRESS](archive/2yiwn1-release-force-publish/PROGRESS.md) |
