@@ -10,7 +10,7 @@ done-coding 命令行工具集：主包 `done-coding` 与 `packages/*` 下各子
 
 ## 包管理器 / 工作区
 
-- `pnpm`（`preinstall` 锁定 only-allow pnpm）。多包工作区（`packages/*`）+ lerna；各包命令在子包目录下执行，仓根 `pnpm test` 聚合各包单测（`lerna run test`），`pnpm test:hub` 跑模板仓跨仓回归（须设环境变量 `DC_TEMPLATE_HUB` 为模板仓检出的根目录，未设即退 2）。
+- `pnpm`（`preinstall` 锁定 only-allow pnpm）。多包工作区（`packages/*`）+ lerna；各包命令在子包目录下执行，仓根 `pnpm test` 聚合各包单测（`lerna run test`，不含 `apps/showcase`），`pnpm test:changed` 只跑相对远端 master 改到的包及依赖它的包，`pnpm check` 依次跑 lint、全部构建、治理检查、`pnpm test` 与 showcase 的 test（流水线调这一条），`pnpm test:hub` 跑模板仓跨仓回归（须设环境变量 `DC_TEMPLATE_HUB` 为模板仓检出的根目录，未设即退 2）。
 - 依赖本仓其他包（含 devDependencies）[MUST] 使用发布后为精确版本的 `workspace:` 协议：`workspace:*` 或 `workspace:<精确版本>`；[MUST NOT] 使用 `workspace:^` / `workspace:~` 或直接写范围版本。本仓外的包不受此约束。理由：`done-coding` 每个版本内含的子包组合固定，测过什么即发什么。
 - 单测框架统一 **vitest**（对齐 `packages/{create,mcp,cli-skills}`）；新包 [MUST] 沿用 vitest，[MUST NOT] 另引测试框架。
 

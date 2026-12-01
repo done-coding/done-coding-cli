@@ -16,7 +16,10 @@
     "gov:lists": "node packages/harness/es/cli.mjs lists",
     "gov:check": "node packages/harness/es/cli.mjs check",
     "test": "lerna run test --stream -- --run",
-    "test:hub": "node scripts/regress-hub.mjs"
+    "test:hub": "node scripts/regress-hub.mjs",
+    "test:changed": "pnpm --filter \"...[origin/master]\" --filter \"!done-coding-cli\" --if-present test --run",
+    "lint": "ls-lint && eslint \"packages/*/src/**/*.ts\" && pnpm -F @done-coding/showcase lint",
+    "check": "pnpm lint && pnpm -r run build && pnpm gov:check && pnpm test && pnpm -F @done-coding/showcase test"
   },
   "repository": {
     "type": "git",
