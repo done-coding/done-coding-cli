@@ -33,7 +33,7 @@
 | `cli-skills` | `packages/cli-skills`（除 `skills/<x>/` 切片） | Agent Skills 聚合与安装器骨架                       | `pnpm -F "@done-coding/cli-skills..." run build && pnpm -F @done-coding/cli-skills test --run` | `utils`、`inject`（`vite.config.ts` 用它做构建注入） |
 | `showcase` | `apps/showcase` · 根与各包 README | 使用者文档与内容产物导出（本地验收，供站点接入） | `pnpm -F @done-coding/showcase test` | 无 |
 
-全量验证：`pnpm check`（lint、全部构建、治理检查、`pnpm test`、`apps/showcase` 的 test，约 70 秒），不连库。只跑单测：`pnpm test`（lerna 聚合 `packages/*` 各包单测，约 40 秒；不含 `apps/showcase`），依赖各包已有构建产物，改了被依赖的包先 `pnpm -r run build`。只跑相对远端 master 改到的包及依赖它的包：`pnpm test:changed`（同样依赖已有构建产物；只改了仓根文件时它不选任何包，跑 `pnpm test`）。模板仓跨仓回归 `pnpm test:hub` 不在全量里，见 generator 一行。
+全量验证：`pnpm check`（lint、全部构建、治理检查、`pnpm test`，约 70 秒），不连库。只跑测试：`pnpm test`（全部不起浏览器、不起服务的测试：lerna 聚合 `packages/*` 各包单测，再跑 `apps/showcase` 的 test，约 50 秒），依赖各包已有构建产物，改了被依赖的包先 `pnpm -r run build`。只跑相对远端 master 改到的包及依赖它的包：`pnpm test:changed`（同样依赖已有构建产物；只改了仓根文件时它不选任何包，跑 `pnpm test`）。模板仓跨仓回归 `pnpm test:hub` 不在全量里，见 generator 一行。
 
 ## 共享骨架（不属任何领域；批次触及 [MUST] 在 `PROGRESS.md` 声明独占）
 
