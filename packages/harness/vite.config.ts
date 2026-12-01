@@ -63,8 +63,16 @@ export default defineConfig(({ command, mode }) => {
         external: [
           ...builtinModules,
           ...builtinModules.map((m) => `node:${m}`),
-          ...Object.keys(pkg.dependencies || {}),
-          ...Object.keys(pkg.peerDependencies || {}),
+          // 依赖及其子路径（如 `markdownlint/sync`）都不打进产物
+          ...[
+            ...Object.keys(pkg.dependencies || {}),
+            ...Object.keys(pkg.peerDependencies || {}),
+          ].map(
+            (dep) =>
+              new RegExp(
+                `^${dep.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}(?:/|$)`,
+              ),
+          ),
         ],
         input: inputList,
         output: [

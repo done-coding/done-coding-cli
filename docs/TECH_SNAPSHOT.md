@@ -518,6 +518,17 @@ create Resources（隔离重构后）:
 | **决策** | `@done-coding/cli-dex` 直接依赖 `@earendil-works/pi-coding-agent@0.84.1`（锁版本），不改源码；done-coding 能力经 extensionFactories 注入；配置经 `~/.pi → ~/.done-coding/dex` 软链落到 done-coding 命名空间 |
 | **背景** | 复用成熟 coding-agent 的 REPL / 会话树 / compact / CLAUDE.md 加载，只做集成层；fork 白标后置。锁版本防上游破坏性变更。 |
 
+### ADR-15：现状文档闸用 markdownlint 做 Markdown 检查
+
+| 项 | 内容 |
+|---|---|
+| **状态** | `活跃` |
+| **决策** | `@done-coding/cli-harness` 的现状文档闸依赖 `markdownlint`（`^0.37.4`，许可证 MIT，作者 David Anson）：解析、单行长度（内置规则 MD013，`strict`，表格与代码块豁免）、规则执行与报行号都交给它。本包只写「不许出现的模式」表（版本号、批次号、十六进制串）和从治理目录取批次号，以一条 markdownlint 自定义规则接入 |
+| **比较过** | ① `markdownlint-rule-search-replace`（MIT）：模式可配，但只能整体跳过「代码块 + 行内代码」或都不跳；现状文档里的提交号多写在行内代码里，跳过会漏报，且每处命中报一条，与「一行一条」的报错不合，故只取 markdownlint 本体。② remark-lint（MIT）：基于 unified，行长规则不区分表格与代码块，模式规则仍要自写插件。③ textlint（MIT）：偏自然语言校对，依赖面大（含配置加载器等），且要求 Node ≥ 22.12 |
+| **版本** | markdownlint 0.38 起要求 Node ≥ 20、0.42 要求 Node ≥ 22；harness 声明 `engines.node >= 18`，故取仍支持 Node 18 的 0.37 线。抬高 harness 的 Node 下限后可升到最新版 |
+| **注意** | MD013 按 UTF-16 码元计长度：送检前把 BMP 外的字符换成单个占位，保持「按字符计」；关掉 markdownlint 的行内注释开关（`noInlineConfig`），文档里写 `markdownlint-disable` 关不掉本闸；front matter 照查 |
+| **背景** | 解析 Markdown、识别表格与代码块、报行号是通用机制，不自写；先前自写的行分类已删除 |
+
 ## 8. 质量属性与非功能需求
 
 | 属性 | 要求 |

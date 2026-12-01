@@ -6,13 +6,18 @@
 
 - 当前版本以 `packages/create/package.json` 为准。两条执行路径：交互（`interactiveCreateHandler`）与 prepare / complete（非交互、MCP）。
 - 命令入口：`done-coding create` ↔ `dc-create`，参数一致；保留 `create-done-coding` / `npm create done-coding`（两个 bin 指向同一 `es/cli.mjs`）。
-- 项目名：位置参数 `[project]` 与 `-n/--projectName` 等价，不一致即报错（不打调用栈）；合并后移除 `project` 键，不混入模板预设答案。克隆模式 `--justCloneFromDoneCoding`（别名 `--clone`）为隐藏选项，README 不宣传，非交互拒绝（6zzib5，0.24.0 已发布）。
+- 项目名：位置参数 `[project]` 与 `-n/--projectName` 等价，不一致即报错（不打调用栈）；合并后移除 `project` 键，不混入模板预设答案。
+- 克隆模式 `--justCloneFromDoneCoding`（别名 `--clone`）为隐藏选项，README 不宣传，非交互拒绝。
 - 完成提示：`cd <项目名>` + 模板 `usageSteps`（缺省 `pnpm install` / `pnpm run dev`），在模板配置被编译删除前读取；complete 返回值带 `usageSteps`。
 - `template-config [path]`：模板清单指针（`~/.done-coding/create/index.json` 的 `configPath`）的查看 / 登记 / `--unset` 清除；登记前校验清单存在且 `templateList` 为数组，原子写、保留其它字段。指针是 create 内部约定，外部（模板仓根脚本等）经本命令登记。
-- 模板来源（ap4hc0，未发布；目标定义见 `README.md`）：本机路径 url 在模板仓 `git worktree add --detach` 检出 HEAD（列表项 `branch` 或 `-b` 显式给了才用该分支 / 标签），不联网、不推断远端分支，用完 `worktree remove`（失败兜底删目录 + `prune`），模板仓不留临时分支；模板目录不存在时报错点名模板仓、分支与目录。远程 url `clone --depth=1`（有分支带 `-b`）。之后同路：只复制 `directory`（不含 `.git`），模板目录本身是符号链接时按指向复制真实文件（越出检出目录拒绝），子树内链接保留相对文本；模板编译以受限模式调用 cli-template（`confineToRootDir`），读模板配置经 `readTemplateConfig` 做同样判定（0.22.0 已发布）。打印「url [@ 显式分支] (短 sha)」。create 0.20.0–0.22.0 的远端默认分支推断（zsz54k / g4p7sa / ynfow5）已撤销。
-- 来源记录：项目内不写 `template.lock.json`（zsz54k 引入、ap4hc0 撤销，未发布；7xqj4i：含本机绝对路径与模板远程地址并入库）。`instances.json`（本机）条目记 `templateDirectory` / `templateCommit`，`templateBranch` 只在显式指定或远程 clone 时有值。
+- 模板来源（目标定义见 `README.md`）：本机路径 url 在模板仓 `git worktree add --detach` 检出 HEAD，列表项 `branch` 或 `-b` 显式给了才用该分支 / 标签。
+  - 本机路径不联网、不推断远端分支；用完 `worktree remove`（失败兜底删目录 + `prune`），模板仓不留临时分支。
+  - 模板目录不存在时报错，点名模板仓、分支与目录。远程 url `clone --depth=1`（有分支带 `-b`）。不推断远端默认分支。
+  - 之后同路：只复制 `directory`（不含 `.git`）；模板目录本身是符号链接时按指向复制真实文件（越出检出目录拒绝），子树内链接保留相对文本。
+  - 模板编译以受限模式调用 cli-template（`confineToRootDir`），读模板配置经 `readTemplateConfig` 做同样判定。打印「url [@ 显式分支] (短 sha)」。
+- 来源记录：项目内不写 `template.lock.json`（它会把本机绝对路径与模板远程地址带进项目仓库）。`instances.json`（本机）条目记 `templateDirectory` / `templateCommit`，`templateBranch` 只在显式指定或远程 clone 时有值。
 - 草稿 `<rootDir>/.done-coding/default/tmp/create/<uuid>` 在成功 / 失败 / `--list-questions` 后删除，并逐级清理空父目录至 `.done-coding`（含）；prepare 失败也清草稿。
-- `templates [--templateConfig] [--json]`（ggjh2p，0.21.0 已发布）：列可选项目模板（名称、描述、来源、目录、分支），与交互选单同源；create-done-coding skill 改为先跑它、向用户展示 name + description。`templates` 与 `instances` / `template-config` 一样是子命令名，不能再直接当项目名。
+- `templates [--templateConfig] [--json]`：列可选项目模板（名称、描述、来源、目录、分支），与交互选单同源；create-done-coding skill 先跑它、向用户展示 name + description。`templates` 与 `instances` / `template-config` 一样是子命令名，不能再直接当项目名。
 - 测试：`template-provenance` 夹具为临时本地 git 模板仓（origin 指向不存在地址验证不联网），断言取 HEAD 已提交内容、显式分支 / 标签、模板仓无 worktree / 临时分支残留、不写 lock；另有非交互 e2e（依赖包 build）。
 - 交互路径 `--openGitDetailOptimize=false` 不提前退出，照常留痕实例、输出完成提示。
 

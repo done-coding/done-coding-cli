@@ -6,12 +6,15 @@ import {
   type YargsOptionsRecord,
 } from "@done-coding/cli-utils";
 import injectInfo from "@/injectInfo.json";
+import path from "node:path";
 import {
   buildCatalog,
   catalogScopes,
   checkCatalog,
   DEFAULT_NPM_REGISTRY,
+  getCatalogConfigPath,
   inspectInstalled,
+  readCatalogConfig,
   type Catalog,
   type CatalogPackage,
 } from "@/core/catalog";
@@ -38,6 +41,11 @@ const getOptions = (): YargsOptionsRecord<CatalogOptions> => ({
   registry: {
     type: "string",
     describe: `npm 源，缺省 ${DEFAULT_NPM_REGISTRY}（镜像可能滞后）`,
+  },
+  config: {
+    type: "string",
+    describe:
+      "能力目录配置文件（额外来源：作用域与源），缺省 ~/.done-coding/harness/catalog/config.json，不存在即无额外来源",
   },
 });
 
@@ -93,21 +101,29 @@ const printCatalog = (catalog: Catalog): void => {
 
 /** 能力目录。返回退出码 */
 export const handler = async (argv: CliHandlerArgv<CatalogOptions>) => {
+  const { sources = [] } = argv.config
+    ? readCatalogConfig(path.resolve(safeCwd(), argv.config), true)
+    : readCatalogConfig(getCatalogConfigPath());
   const catalog = await buildCatalog({
     selfName: injectInfo.name,
     registry: argv.registry,
     offline: argv.offline,
+    sources,
   });
   if (catalog.npm.state !== "ok") {
     outputConsole.warn(
-      `⚠️ 未比对 npm（${catalog.npm.state === "offline" ? catalog.npm.error : "--offline"}）：只列注册表里本机仓的包，已发布版本未知`,
+      `⚠️ 未比对 npm（${catalog.npm.state === "offline" ? catalog.npm.error : "--offline"}）：只列注册表里本机仓的包，已发布版本未知${catalog.npm.state === "skipped" && sources.length ? "；配置的额外来源未读" : ""}`,
     );
   }
   if (argv.installed) {
     const { rows, warnings } = inspectInstalled(
       safeCwd(),
       catalog,
-      catalogScopes(catalog, injectInfo.name),
+      catalogScopes(
+        catalog,
+        injectInfo.name,
+        sources.map((s) => s.scope),
+      ),
     );
     if (argv.json) {
       process.stdout.write(`${JSON.stringify({ rows, warnings }, null, 2)}\n`);
@@ -141,7 +157,7 @@ export const handler = async (argv: CliHandlerArgv<CatalogOptions>) => {
 export const commandCliInfo: SubCliInfo = {
   command: SubcommandEnum.CATALOG,
   describe:
-    "能力目录：done-coding 已发布包 + 注册表里本机仓的包，按仓分系列（现取 npm 与本机仓，不存清单）",
+    "能力目录：done-coding 已发布包 + 配置的额外来源 + 注册表里本机仓的包，按仓分系列（现取，不存清单）",
   options: getOptions(),
   handler: (async (argv: CliHandlerArgv<CatalogOptions>) => {
     process.exitCode = await handler(argv);
