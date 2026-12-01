@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.7.0](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-harness@0.6.1...@done-coding/cli-harness@0.7.0) (2026-12-01)
+
+### Features
+
+- **harness:** 能力目录支持配置额外来源；check 新增现状文档闸（markdownlint，缺省只提示） ([#70](https://github.com/done-coding/done-coding-cli/issues/70)) ([ee1190a](https://github.com/done-coding/done-coding-cli/commit/ee1190ac32febb9bbdb7544382ab42e152ff485b))
+
 ## [0.6.1](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-harness@0.6.0...@done-coding/cli-harness@0.6.1) (2026-11-30)
 
 ### Bug Fixes
