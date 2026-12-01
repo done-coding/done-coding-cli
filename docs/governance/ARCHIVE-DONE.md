@@ -3,7 +3,7 @@
 > 文档定位：快照型清单 · **[MUST] 由 `scripts/governance-lists.py` 重生成，[MUST NOT] 手工维护**
 > 归档目录 [MUST] 只留 `PROGRESS.md`（条目正文交付时删除）。
 
-共 **46** 个已交付批次。
+共 **47** 个已交付批次。
 
 | 批次 | 所涉领域 | 交付记录 |
 |---|---|---|
@@ -51,5 +51,6 @@
 | `x775xw-root-instructions-to-agents` | harness | [PROGRESS](archive/x775xw-root-instructions-to-agents/PROGRESS.md) |
 | `ynfow5-create-template-dir-unverified-head` | create | [PROGRESS](archive/ynfow5-create-template-dir-unverified-head/PROGRESS.md) |
 | `yrbttc-harness-single-source-skills-codex` | cli-skills · create · generator · harness | [PROGRESS](archive/yrbttc-harness-single-source-skills-codex/PROGRESS.md) |
+| `zrhbfz-markdownlint-merge-ci` | harness | [PROGRESS](archive/zrhbfz-markdownlint-merge-ci/PROGRESS.md) |
 | `zsz54k-create-template-source` | create | [PROGRESS](archive/zsz54k-create-template-source/PROGRESS.md) |
 | `zt5vpi-codegen-merge-regression-fixes` | create · generator · mcp | [PROGRESS](archive/zt5vpi-codegen-merge-regression-fixes/PROGRESS.md) |

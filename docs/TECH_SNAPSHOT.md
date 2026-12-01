@@ -571,7 +571,7 @@ create Resources（隔离重构后）:
 | 债务 | 优先级 | 说明 |
 |---|---|---|
 | `dc-mcp` / `dc-cli-skills` 未并入主 `DC` 子命令树 | 低 | 用户需记独立 bin 名 |
-| 测试覆盖不均：10 包有 vitest 套件（根 `pnpm test` 聚合；generator 另有 `pnpm test:hub` 以 template-hub 配方为语料的跨仓漂移回归），cli/config/extract/git/inject/publish 6 包无测试；发布 CI `.github/workflows/oidc-release.yml` 只构建 + dirty 闸，不跑测试 | 中 | 回归靠发版前本地手跑；老业务子包测试稀疏 |
+| 测试覆盖不均：10 包有 vitest 套件（根 `pnpm test` 聚合；generator 另有 `pnpm test:hub` 以 template-hub 配方为语料的跨仓漂移回归），cli/config/extract/git/inject/publish 6 包无测试；推送 master 与合并请求由 `.github/workflows/check.yml` 跑 `pnpm check`（只改 Markdown 的提交跳过），发版工作流 `oidc-release.yml` 只构建 + dirty 闸 | 中 | 老业务子包测试稀疏 |
 | create-done-coding 远程模板列表依赖 Gitee | 低 | Gitee 不可用时模板选择不可用，应考虑 fallback 方案 |
 | vite 构建产物包含 `#!/usr/bin/env node` 在非 cli 入口文件中 | 低 | 仅 `cli.ts` 应包含 shebang，构建配置需过滤 |
 | 部分包 `.npmignore` 可能与 `files` 字段冲突 | 低 | 两个机制都在用，应以 `files` 为准 |
@@ -594,6 +594,7 @@ pnpm run build        # 所有子包构建
 | 代码风格 | pre-commit | ESLint --fix → Prettier --write |
 | 提交信息校验 | commit-msg | commitlint |
 | 分支合并方向检查 | 多个 git hooks | DC git hooks（reverse-merge） |
+| lint、全部构建、治理检查、全部测试 | 推送 master、合并请求（只改 Markdown 的跳过） | GitHub Actions `.github/workflows/check.yml` → `pnpm check`（Node 22、pnpm 10.33.0，同发版工作流） |
 
 ### 发布流程
 
