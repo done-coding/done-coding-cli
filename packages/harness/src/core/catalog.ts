@@ -1,18 +1,21 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { compareCodePoint } from "./fs-entries";
 import { createMatcher } from "./glob";
 import { readScope } from "./scope";
 
 /**
- * 能力目录：done-coding 已发布包 + 注册表里本机仓的包，按所在仓分系列。
+ * 能力目录：done-coding 已发布包 + 使用者配置的额外来源 + 注册表里本机仓的包，按所在仓分系列。
  * ---
  * 一律现取，不存静态清单：
  * - npm：官方源按维护者检索（维护者取自本包自身的 maintainers），只收 repository 在
  *   `github.com/<组织>/` 下的包；逐包读 latest 清单（依赖、目录、弃用说明）。
+ * - 额外来源：使用者在配置里给出的 npm 作用域（可带各自的源），按作用域检索或按给定包名读
+ *   latest 清单；代码不内置任何具体作用域。
  * - 本机：注册表（`dc-harness scope`）登记的仓，按工作区声明读 package.json，
- *   另读 `packages/` 下的 pyproject.toml——未上公共源的包（如 done-creating）从这里来。
+ *   另读 `packages/` 下的 pyproject.toml——未上公共源的包（私有源、Python）从这里来。
  * 系列 = 包所在仓；概述取注册表定位，否则取与系列同名的聚合包描述。
  */
 
@@ -74,6 +77,86 @@ export interface Catalog {
 
 export type Fetcher = (url: string) => Promise<any>;
 
+/** 使用者配置的额外来源：公共维护者检索收不到的 npm 作用域（如发布在私有源上的系列） */
+export interface CatalogSource {
+  /** npm 作用域，如 `@acme` */
+  scope: string;
+  /** 该作用域所在的源；缺省同 `--registry` */
+  registry?: string;
+  /** 包清单没写 repository 时归入的系列名；缺省为作用域去掉 `@` */
+  series?: string;
+  /** 直接给出包名（源不支持检索时用）；缺省按作用域检索 */
+  packages?: string[];
+}
+
+/** 能力目录配置（使用者级，缺省 `~/.done-coding/harness/catalog/config.json`） */
+export interface CatalogConfig {
+  sources?: CatalogSource[];
+}
+
+/** 能力目录配置文件位置覆盖（测试沙盒 / 非默认位置） */
+export const CATALOG_CONFIG_ENV = "DC_HARNESS_CATALOG_CONFIG";
+
+/** 能力目录配置文件：环境变量优先，缺省 `~/.done-coding/harness/catalog/config.json` */
+export const getCatalogConfigPath = (): string =>
+  process.env[CATALOG_CONFIG_ENV] ??
+  path.join(os.homedir(), ".done-coding", "harness", "catalog", "config.json");
+
+const SCOPE_PATTERN = /^@[a-z0-9][a-z0-9._-]*$/i;
+
+/**
+ * 读能力目录配置并校验。文件不存在：`required` 为真时抛错，否则视为无额外来源。
+ */
+export const readCatalogConfig = (
+  file: string,
+  required = false,
+): CatalogConfig => {
+  if (!fs.existsSync(file)) {
+    if (required) throw new Error(`能力目录配置文件不存在：${file}`);
+    return {};
+  }
+  let config: any;
+  try {
+    config = JSON.parse(fs.readFileSync(file, "utf-8"));
+  } catch (err) {
+    throw new Error(`能力目录配置 JSON 非法：${file}（${String(err)}）`);
+  }
+  const errors: string[] = [];
+  const sources = config?.sources;
+  if (sources !== undefined && !Array.isArray(sources)) {
+    errors.push("sources 须为数组");
+  }
+  (Array.isArray(sources) ? sources : []).forEach((s: any, i: number) => {
+    const at = `sources[${i}]`;
+    if (typeof s?.scope !== "string" || !SCOPE_PATTERN.test(s.scope)) {
+      errors.push(`${at}.scope 须为 npm 作用域（如 @acme）`);
+      return;
+    }
+    if (
+      s.registry !== undefined &&
+      (typeof s.registry !== "string" || !/^https?:\/\//.test(s.registry))
+    ) {
+      errors.push(`${at}.registry 须为 http(s) 地址`);
+    }
+    if (s.series !== undefined && (typeof s.series !== "string" || !s.series)) {
+      errors.push(`${at}.series 须为非空字符串`);
+    }
+    if (
+      s.packages !== undefined &&
+      (!Array.isArray(s.packages) ||
+        s.packages.some(
+          (n: unknown) => typeof n !== "string" || !n.startsWith(`${s.scope}/`),
+        ))
+    ) {
+      errors.push(`${at}.packages 须为 ${s.scope}/ 下的包名数组`);
+    }
+  });
+  if (errors.length) {
+    throw new Error(`能力目录配置有误：${file}\n  ${errors.join("\n  ")}`);
+  }
+  return config;
+};
+
 /** 默认取数：全局 fetch + 超时，网络错误退避重试三次；非 2xx 抛错 */
 export const defaultFetcher: Fetcher = async (url) => {
   let lastError: unknown;
@@ -102,6 +185,20 @@ const repoNameOf = (url?: string): string | undefined =>
     ?.match(/github\.com[/:]([^/]+)\/([^/#?]+?)(?:\.git)?(?:[/#?]|$)/)
     ?.slice(1)
     .join("/");
+
+/** 任意托管地址的 `组织/仓名`：先按 GitHub 认，否则取地址末两段（额外来源的仓不一定在 GitHub） */
+const anyRepoNameOf = (url?: string): string | undefined =>
+  repoNameOf(url) ??
+  url
+    ?.replace(/[#?].*$/, "")
+    .replace(/\/+$/, "")
+    .replace(/\.git$/, "")
+    .match(/([^/:@]+)\/([^/:@]+)$/)
+    ?.slice(1)
+    .join("/");
+
+/** 作用域包名在 URL 里的写法 */
+const encodeName = (name: string) => name.replace("/", "%2f");
 
 /** 并发上限内依次执行 */
 const mapLimit = async <T, R>(
@@ -145,8 +242,7 @@ const readNpm = async ({
   /** 读清单失败的包（收集后继续，不让单包失败拖垮整源） */
   failures: string[];
 }): Promise<NpmEntry[]> => {
-  const encode = (name: string) => name.replace("/", "%2f");
-  const self = await fetcher(`${registry}/${encode(selfName)}/latest`);
+  const self = await fetcher(`${registry}/${encodeName(selfName)}/latest`);
   const org = repoNameOf(self.repository?.url)?.split("/")[0];
   const maintainers: string[] = (self.maintainers ?? [])
     .map((m: any) => (typeof m === "string" ? m.split(" ")[0] : m?.name))
@@ -169,7 +265,7 @@ const readNpm = async ({
   const entries = await mapLimit([...names], 8, async ([name, date]) => {
     let manifest: any;
     try {
-      manifest = await fetcher(`${registry}/${encode(name)}/latest`);
+      manifest = await fetcher(`${registry}/${encodeName(name)}/latest`);
     } catch (err) {
       failures.push(
         `${name}（${err instanceof Error ? err.message : String(err)}）`,
@@ -199,6 +295,96 @@ const readNpm = async ({
     return entry;
   });
   return entries.filter((e): e is NpmEntry => Boolean(e));
+};
+
+/** 在源上检索某作用域下的包名；官方源认 `scope:` 限定词，不认的源（如部分自建源）退回按作用域名检索，再按前缀过滤 */
+const searchScope = async (
+  base: string,
+  scope: string,
+  fetcher: Fetcher,
+): Promise<string[]> => {
+  const bare = scope.slice(1);
+  for (const text of [`scope:${bare}`, bare]) {
+    const found = new Set<string>();
+    for (let from = 0; ; from += 250) {
+      const page = await fetcher(
+        `${base}/-/v1/search?text=${encodeURIComponent(text)}&size=250&from=${from}`,
+      );
+      for (const { package: p } of page.objects ?? []) {
+        if (p?.name?.startsWith(`${scope}/`)) found.add(p.name);
+      }
+      if (!page.objects?.length || from + 250 >= (page.total ?? 0)) break;
+    }
+    if (found.size) return [...found];
+  }
+  return [];
+};
+
+/** 额外来源：按作用域检索（或用给定包名），逐包读 latest；单源 / 单包失败记入 failures */
+const readSources = async ({
+  sources,
+  registry,
+  fetcher,
+  failures,
+}: {
+  sources: CatalogSource[];
+  /** 来源未写 registry 时用的源 */
+  registry: string;
+  fetcher: Fetcher;
+  failures: string[];
+}): Promise<NpmEntry[]> => {
+  const result: NpmEntry[] = [];
+  for (const source of sources) {
+    const base = (source.registry ?? registry).replace(/\/+$/, "");
+    const bare = source.scope.slice(1);
+    let names: string[];
+    try {
+      names =
+        source.packages ?? (await searchScope(base, source.scope, fetcher));
+    } catch (err) {
+      failures.push(
+        `${source.scope}（${err instanceof Error ? err.message : String(err)}）`,
+      );
+      continue;
+    }
+    const entries = await mapLimit(names, 8, async (name) => {
+      let manifest: any;
+      try {
+        manifest = await fetcher(`${base}/${encodeName(name)}/latest`);
+      } catch (err) {
+        failures.push(
+          `${name}（${err instanceof Error ? err.message : String(err)}）`,
+        );
+        return undefined;
+      }
+      const entry: NpmEntry = {
+        repo:
+          anyRepoNameOf(manifest.repository?.url ?? manifest.repository) ??
+          source.series ??
+          bare,
+        dependencies: Object.keys(manifest.dependencies ?? {}),
+        peerDependencies: Object.keys(manifest.peerDependencies ?? {}),
+        pkg: {
+          name,
+          ecosystem: "npm",
+          description: manifest.description ?? "",
+          version: manifest.version,
+          deprecated: manifest.deprecated || undefined,
+          registry: base.startsWith(DEFAULT_NPM_REGISTRY) ? undefined : base,
+          dependents: [],
+          bundles: [],
+          includedIn: [],
+          peers: [],
+          docs: base.startsWith(DEFAULT_NPM_REGISTRY)
+            ? `https://www.npmjs.com/package/${name}`
+            : (manifest.homepage ?? `${base}/${encodeName(name)}`),
+        },
+      };
+      return entry;
+    });
+    result.push(...entries.filter((e): e is NpmEntry => Boolean(e)));
+  }
+  return result;
 };
 
 interface LocalEntry extends NpmEntry {
@@ -385,6 +571,8 @@ export interface BuildCatalogOptions {
   fetcher?: Fetcher;
   /** 注册表目录（测试用） */
   scopeDir?: string;
+  /** 使用者配置的额外来源（`--offline` 时不读） */
+  sources?: CatalogSource[];
 }
 
 /** 汇总两路数据为系列目录 */
@@ -409,6 +597,20 @@ export const buildCatalog = async (
     } catch (err) {
       npm.state = "offline";
       npm.error = err instanceof Error ? err.message : String(err);
+    }
+    if (options.sources?.length) {
+      const extra = await readSources({
+        sources: options.sources,
+        registry,
+        fetcher: options.fetcher ?? defaultFetcher,
+        failures: npm.failures,
+      });
+      // 维护者检索已收的包以其为准
+      const seen = new Set(npmEntries.map((e) => e.pkg.name));
+      npmEntries = [
+        ...npmEntries,
+        ...extra.filter((e) => !seen.has(e.pkg.name)),
+      ];
     }
   }
   const local = readLocal(options.scopeDir);
@@ -502,17 +704,22 @@ export const checkCatalog = (catalog: Catalog): string[] => {
   return problems;
 };
 
-/** 目录里出现过的 npm 作用域 + 本包作用域（npm 未比对时 --installed 用来补列） */
-export const catalogScopes = (catalog: Catalog, selfName: string): string[] =>
+/** 目录里出现过的 npm 作用域 + 本包作用域 + 配置的额外作用域（npm 未比对时 --installed 用来补列） */
+export const catalogScopes = (
+  catalog: Catalog,
+  selfName: string,
+  extraScopes: string[] = [],
+): string[] =>
   [
-    ...new Set(
-      [
+    ...new Set([
+      ...[
         selfName,
         ...catalog.series.flatMap((s) => s.packages.map((p) => p.name)),
       ]
         .filter((name) => name.startsWith("@"))
         .map((name) => name.split("/")[0]),
-    ),
+      ...extraScopes,
+    ]),
   ].sort(compareCodePoint);
 
 export interface InstalledRow {

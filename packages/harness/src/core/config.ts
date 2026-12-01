@@ -6,6 +6,11 @@ import { validateGates, type GatesConfig } from "./gates";
 import type { ImportsConfig } from "./imports";
 import type { InstructionsConfig } from "./instructions";
 import type { OwnershipConfig } from "./ownership";
+import {
+  resolveStateDocs,
+  type ResolvedStateDocs,
+  type StateDocsConfig,
+} from "./state-docs";
 
 /** 治理目录默认位置（相对项目根） */
 export const DEFAULT_GOVERNANCE_DIR = "docs/governance";
@@ -23,6 +28,8 @@ export interface HarnessConfig {
   ownership?: OwnershipConfig;
   /** 引用闸：分段启用范围 */
   imports?: ImportsConfig;
+  /** 现状文档检查：逐项关掉（false）或调单行长度上限，缺省全开 */
+  stateDocs?: StateDocsConfig;
 }
 
 /** 配置特性目录名 */
@@ -56,6 +63,8 @@ export interface GovernanceContext {
   gates: GatesConfig;
   ownership?: OwnershipConfig;
   imports?: ImportsConfig;
+  /** 现状文档检查（已补全缺省） */
+  stateDocs: ResolvedStateDocs;
 }
 
 /**
@@ -102,5 +111,6 @@ export const resolveGovernance = (
     gates: validateGates(config.gates),
     ownership,
     imports,
+    stateDocs: resolveStateDocs(config.stateDocs),
   };
 };

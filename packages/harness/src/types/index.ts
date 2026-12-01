@@ -97,6 +97,8 @@ export interface CatalogOptions {
   offline?: boolean;
   /** npm 源 */
   registry?: string;
+  /** 能力目录配置文件（额外来源） */
+  config?: string;
 }
 
 /** instructions 选项 */

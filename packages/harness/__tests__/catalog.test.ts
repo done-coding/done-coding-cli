@@ -7,6 +7,7 @@ import {
   catalogScopes,
   checkCatalog,
   inspectInstalled,
+  readCatalogConfig,
   type Fetcher,
 } from "@/core/catalog";
 import { cleanup, makeRepo } from "./helpers";
@@ -87,7 +88,7 @@ const setupLocal = (extra: Record<string, string> = {}): string => {
     "pnpm-workspace.yaml":
       "packages:\n  - 'frontend/packages/**'\n  - 'frontend/apps/**'\n",
     "frontend/packages/login/package.json": JSON.stringify({
-      name: "@acme-creating/login",
+      name: "@orbit-lab/login",
       version: "0.1.0",
       private: true,
       description: "登录 SDK",
@@ -163,7 +164,7 @@ describe("buildCatalog：npm 已发布 + 注册表本机仓", () => {
       ]),
     ).toEqual([
       [
-        "@acme-creating/login",
+        "@orbit-lab/login",
         "npm",
         "0.1.0",
         "http://127.0.0.1:4873/",
@@ -276,7 +277,7 @@ describe("inspectInstalled：当前项目装了哪些、同版本系列是否一
       scopeDir,
     });
     const scopes = catalogScopes(offline, "@acme/cli-harness");
-    expect(scopes).toEqual(["@acme", "@acme-creating"]);
+    expect(scopes).toEqual(["@acme", "@orbit-lab"]);
     const project = fs.mkdtempSync(path.join(os.tmpdir(), "harness-proj-"));
     dirs.push(project);
     fs.writeFileSync(
@@ -303,7 +304,202 @@ describe("inspectInstalled：当前项目装了哪些、同版本系列是否一
       },
     ]);
     expect(warnings).toEqual([
-      "npm 未比对：目录外的依赖按作用域 @acme、@acme-creating 补列，最新版本与同系列版本一致性未核对",
+      "npm 未比对：目录外的依赖按作用域 @acme、@orbit-lab 补列，最新版本与同系列版本一致性未核对",
     ]);
+  });
+});
+
+/** 虚构的非公共系列：发布在自建源上的 `@nimbus-works/*`，维护者检索收不到 */
+const PRIVATE_REGISTRY = "https://npm.nimbus.test";
+const privateManifests: Record<string, any> = {
+  "@nimbus-works/kit": {
+    version: "3.1.0",
+    description: "内部组件统一入口",
+    repository: { url: "git+https://git.nimbus.test/nimbus/nimbus-kit.git" },
+    dependencies: {
+      "@nimbus-works/kit-core": "3.1.0",
+      "@nimbus-works/kit-chart": "3.1.0",
+    },
+  },
+  "@nimbus-works/kit-core": {
+    version: "3.1.0",
+    description: "内部底座",
+    repository: "https://git.nimbus.test/nimbus/nimbus-kit",
+  },
+  "@nimbus-works/kit-chart": {
+    version: "3.1.0",
+    description: "内部图表",
+    repository: { url: "git@git.nimbus.test:nimbus/nimbus-kit.git" },
+  },
+};
+
+/** 自建源：不认 `scope:` 限定词，按文本检索；检索结果混有别的作用域 */
+const privateFetcher: Fetcher = async (url) => {
+  if (!url.startsWith(PRIVATE_REGISTRY)) return fakeFetcher(url);
+  if (url.includes("/-/v1/search")) {
+    const text = new URL(url).searchParams.get("text");
+    if (text !== "nimbus-works") return { total: 0, objects: [] };
+    return {
+      total: 4,
+      objects: [...Object.keys(privateManifests), "nimbus-works-legacy"].map(
+        (name) => ({ package: { name } }),
+      ),
+    };
+  }
+  const name = decodeURIComponent(
+    url.slice(PRIVATE_REGISTRY.length + 1).replace(/\/latest$/, ""),
+  );
+  if (!privateManifests[name]) throw new Error(`HTTP 404 ${url}`);
+  return privateManifests[name];
+};
+
+/** 空的临时注册表：只看额外来源，不读宿主机注册表 */
+const emptyScope = (): string => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "harness-scope-"));
+  dirs.push(dir);
+  return dir;
+};
+
+describe("额外来源：虚构的非公共系列经配置进入目录", () => {
+  it("配置作用域与自建源后，系列与成员出现在目录输出里；公共部分不变", async () => {
+    const scopeDir = emptyScope();
+    const config = fs.mkdtempSync(path.join(os.tmpdir(), "harness-catalog-"));
+    dirs.push(config);
+    const file = path.join(config, "config.json");
+    fs.writeFileSync(
+      file,
+      JSON.stringify({
+        sources: [
+          { scope: "@nimbus-works", registry: PRIVATE_REGISTRY },
+          // 没写 repository 的包按 series 归系列；包名直接给出，不检索
+          {
+            scope: "@nimbus-tools",
+            registry: PRIVATE_REGISTRY,
+            series: "nimbus-tools",
+            packages: ["@nimbus-tools/missing"],
+          },
+        ],
+      }),
+    );
+    const { sources } = readCatalogConfig(file, true);
+    const base = await buildCatalog({
+      selfName: "@acme/cli-harness",
+      registry: REGISTRY,
+      scopeDir,
+      fetcher: privateFetcher,
+    });
+    const catalog = await buildCatalog({
+      selfName: "@acme/cli-harness",
+      registry: REGISTRY,
+      scopeDir,
+      fetcher: privateFetcher,
+      sources,
+    });
+    const kit = catalog.series.find((s) => s.name === "nimbus-kit")!;
+    expect([kit.overview, kit.overviewSource]).toEqual([
+      "内部组件统一入口",
+      "aggregate",
+    ]);
+    expect(
+      kit.packages.map((p) => [p.name, p.version, p.registry, p.includedIn]),
+    ).toEqual([
+      ["@nimbus-works/kit", "3.1.0", PRIVATE_REGISTRY, []],
+      [
+        "@nimbus-works/kit-chart",
+        "3.1.0",
+        PRIVATE_REGISTRY,
+        ["@nimbus-works/kit"],
+      ],
+      [
+        "@nimbus-works/kit-core",
+        "3.1.0",
+        PRIVATE_REGISTRY,
+        ["@nimbus-works/kit"],
+      ],
+    ]);
+    // 读不到的包只记入 failures
+    expect(catalog.npm.failures.map((f) => f.replace(/（.*$/, ""))).toEqual([
+      "@nimbus-tools/missing",
+    ]);
+    // 公共部分与不配置时一致
+    expect(catalog.series.filter((s) => s.name !== "nimbus-kit")).toEqual(
+      base.series,
+    );
+    expect(
+      catalogScopes(catalog, "@acme/cli-harness", ["@nimbus-tools"]),
+    ).toEqual(["@acme", "@nimbus-tools", "@nimbus-works"]);
+
+    const offline = await buildCatalog({
+      selfName: "@acme/cli-harness",
+      registry: REGISTRY,
+      scopeDir,
+      offline: true,
+      fetcher: async () => {
+        throw new Error("不应联网");
+      },
+      sources,
+    });
+    expect(offline.series).toEqual([]);
+  });
+
+  it("没写 repository 时系列取 series，缺省取作用域名", async () => {
+    const scopeDir = emptyScope();
+    const catalog = await buildCatalog({
+      selfName: "@acme/cli-harness",
+      registry: REGISTRY,
+      scopeDir,
+      fetcher: async (url) => {
+        if (url.startsWith(PRIVATE_REGISTRY) && url.endsWith("/latest")) {
+          return { version: "1.0.0", description: "内部工具" };
+        }
+        return fakeFetcher(url);
+      },
+      sources: [
+        {
+          scope: "@nimbus-tools",
+          registry: PRIVATE_REGISTRY,
+          packages: ["@nimbus-tools/lint"],
+        },
+        {
+          scope: "@nimbus-ops",
+          registry: PRIVATE_REGISTRY,
+          series: "nimbus-ops-kit",
+          packages: ["@nimbus-ops/deploy"],
+        },
+      ],
+    });
+    expect(
+      catalog.series
+        .filter((s) => s.name.startsWith("nimbus"))
+        .map((s) => [s.name, s.packages.map((p) => p.name)]),
+    ).toEqual([
+      ["nimbus-ops-kit", ["@nimbus-ops/deploy"]],
+      ["nimbus-tools", ["@nimbus-tools/lint"]],
+    ]);
+  });
+
+  it("配置文件：缺省位置不存在即无额外来源；显式指定不存在或格式不对即报错", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "harness-catalog-"));
+    dirs.push(dir);
+    const missing = path.join(dir, "none.json");
+    expect(readCatalogConfig(missing)).toEqual({});
+    expect(() => readCatalogConfig(missing, true)).toThrow("不存在");
+    const bad = path.join(dir, "bad.json");
+    fs.writeFileSync(
+      bad,
+      JSON.stringify({
+        sources: [
+          { scope: "nimbus-works" },
+          {
+            scope: "@nimbus-works",
+            registry: "ftp://x",
+            packages: ["@other/x"],
+          },
+        ],
+      }),
+    );
+    expect(() => readCatalogConfig(bad)).toThrow(
+      /sources\[0\]\.scope[\s\S]*sources\[1\]\.registry[\s\S]*sources\[1\]\.packages/,
+    );
   });
 });

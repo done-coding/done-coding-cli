@@ -1,13 +1,13 @@
 ---
 name: done-coding-catalog
-description: Use before hand-writing UI, request / login / auth code, generic utilities, project scaffolds, module pages or release scripts in a done-coding / done-creating project, or when the user asks whether done-coding already provides something（动手写界面、请求与登录、通用工具代码、发布流程之前；用户问「done-coding 有没有某某」「有哪些系列 / 包 / 模板」）. Looks up the live capability catalog (done-coding npm series and members, done-creating packages from registered repos, template-hub project and module templates), checks what the current project already installs, and guides to installing (with user confirmation) and using the right package — or to a seam recorded in the gap table when something is missing.
+description: Use before hand-writing UI, request / login / auth code, generic utilities, project scaffolds, module pages or release scripts in a done-coding project, or when the user asks whether done-coding already provides something（动手写界面、请求与登录、通用工具代码、发布流程之前；用户问「done-coding 有没有某某」「有哪些系列 / 包 / 模板」）. Looks up the live capability catalog (done-coding npm series and members, series from user-configured sources and registered repos, project and module templates), checks what the current project already installs, and guides to installing (with user confirmation) and using the right package — or to a seam recorded in the gap table when something is missing.
 ---
 
 # 能力目录（done-coding-catalog）
 
 动手写之前先查：done-coding 已经有的，用上；有但缺一点的，按接缝做、记进缺口表并告诉用户；确实没有，才手写并写明查过哪里。
 
-本技能**不带任何包清单**——目录每次从事实源现取（npm 已发布包、仓库注册表里本机仓的 package.json / pyproject.toml、模板清单、各模块模板的 schema.json），技能只讲何时查、怎么查、查到之后做什么。
+本技能**不带任何包清单**——目录每次从事实源现取（npm 已发布包、使用者配置的额外来源、仓库注册表里本机仓的 package.json / pyproject.toml、模板清单、各模块模板的 schema.json），技能只讲何时查、怎么查、查到之后做什么。
 
 ## 调用入口
 
@@ -55,7 +55,8 @@ description: Use before hand-writing UI, request / login / auth code, generic ut
 
 - `catalog` 提示「未比对 npm」（离线 / 源不通）：已发布版本未知，只列了注册表里本机仓的包。联网后再查，或 `--registry` 换源（镜像可能滞后）。
 - 系列「无概述」或包不全：可能是该仓没登记仓库注册表（`done-coding harness scope list` 看已登记的仓）。
-- 兜底查法：读当前项目 `node_modules/@done-coding/*/package.json` 与 `node_modules/@done-creating/*/package.json` 的 `description` / `exports`；`npm view <包> description version`；看对应仓的 README。
+- 公共源之外的系列（发布在私有源、没有本机克隆）不在目录里：由使用者在能力目录配置里登记作用域与源（见 cli-harness 的 README「catalog」一节，配置文件缺省 `~/.done-coding/harness/catalog/config.json`）。[MUST NOT] 自行猜测或写入配置，告诉用户缺哪个作用域，由用户补。
+- 兜底查法：读当前项目 `node_modules/@done-coding/*/package.json`，以及目录与配置里出现过的其他作用域下各包 `package.json` 的 `description` / `exports`；`npm view <包> description version`；看对应仓的 README。
 - 没装任何 done-coding 工具且离线：只能读本机已有的 node_modules 与仓库，如实告诉用户哪些没法确认。
 
 ## 目录不会过期的依据
