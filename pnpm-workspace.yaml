@@ -1,3 +1,9 @@
 packages:
   - "packages/**"
   - "apps/*"
+allowBuilds:
+  "@google/genai": false
+  esbuild: false
+  less: false
+  nx: false
+  protobufjs: false

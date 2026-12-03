@@ -19,12 +19,12 @@ on:
       - "**/*.md"
 
 # ------------------------------------------------------------
-# 版本与发版工作流 oidc-release.yml 的 env 保持一致：
-# 发版实际使用 Node 22 与 pnpm 10.33.0
+# 版本与发版工作流 oidc-release.yml 保持一致：Node 22；pnpm 12.15.0 即根 package.json 的 packageManager
+# （发版工作流从那里读；这里的 PNPM_VERSION 与它不一致时 pnpm/action-setup 直接报错）
 # ------------------------------------------------------------
 env:
   NODE_VERSION: "22"
-  PNPM_VERSION: "10.33.0"
+  PNPM_VERSION: "12.15.0"
 
 permissions:
   contents: read
