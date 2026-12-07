@@ -83,6 +83,23 @@ describe("renderLists", () => {
     );
   });
 
+  it("SCHEDULE：批次目录的 PLAN.md 不计条目数，它的 modules 不进所涉领域", () => {
+    root = makeGovernance({
+      "schedule/b1-x/PROGRESS.md": entry({ modules: "[harness]" }),
+      "schedule/b1-x/PLAN.md": entry({ modules: "[create]" }),
+      "schedule/b1-x/aaaaaa-a.md": entry({ modules: "[mcp]" }),
+      "schedule/b2-y/PROGRESS.md": entry({ modules: "[generator]" }),
+      "schedule/b2-y/PLAN.md": "# 没有 frontmatter\n",
+    });
+    const schedule = renderLists(root).get(ListFileEnum.SCHEDULE)!;
+    expect(schedule).toContain(
+      "| `b1-x` | 1 | harness · mcp | [PROGRESS](schedule/b1-x/PROGRESS.md) |\n",
+    );
+    expect(schedule).toContain(
+      "| `b2-y` | 0 | generator | [PROGRESS](schedule/b2-y/PROGRESS.md) |\n",
+    );
+  });
+
   it("ISSUE：仅存在 issue/ 时生成，按登记日升序（最老在上）", () => {
     root = makeGovernance({});
     expect(renderLists(root).has(ListFileEnum.ISSUE)).toBe(false);

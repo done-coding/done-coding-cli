@@ -153,6 +153,34 @@ describe("runChecks", () => {
     ]);
   });
 
+  it("计划文件：在途批次的 PLAN.md 不算条目，不要求 modules，写了也不进并行闸", () => {
+    setup({
+      "schedule/b1-x/PROGRESS.md": entry({ after: '""' }),
+      "schedule/b1-x/PLAN.md": "# 打算怎么做\n",
+      "schedule/b1-x/aaaaaa-a.md": entry({ modules: "[create]" }),
+      "schedule/b2-y/PROGRESS.md": entry({ after: '""' }),
+      "schedule/b2-y/PLAN.md": entry({ modules: "[create, typo]" }),
+      "schedule/b2-y/bbbbbb-b.md": entry({ modules: "[mcp]" }),
+    });
+    expect(runChecks(root)).toEqual([]);
+  });
+
+  it("计划文件：同批次其他无 modules 的 .md 照报；backlog/ 与 archive/ 下的 PLAN.md 不享受豁免", () => {
+    setup({
+      "backlog/PLAN.md": "# 不是计划\n",
+      "schedule/b1-x/PROGRESS.md": entry({ id: "b1" }),
+      "schedule/b1-x/PLAN.md": "# 打算怎么做\n",
+      "schedule/b1-x/NOTES.md": "# 笔记\n",
+      "archive/b0-y/PROGRESS.md": "done\n",
+      "archive/b0-y/PLAN.md": "# 旧计划\n",
+    });
+    expect(runChecks(root)).toEqual([
+      "元闸：backlog/PLAN.md 缺 modules",
+      "元闸：schedule/b1-x/NOTES.md 缺 modules",
+      "收口：archive/b0-y 只许 PROGRESS.md，多出 ['PLAN.md']",
+    ]);
+  });
+
   it("清单：条目变了未重生成即报漂移", () => {
     setup({});
     fs.writeFileSync(

@@ -10,6 +10,7 @@
   - 另有 `issue` 跨仓提单 · `scope` 仓库注册表 · `config` 配置解析；原语 `glob` / `md-table` / `git-files` / `frontmatter` / `fs-entries`。
 - **治理清单 / 闸 / issue / scope 的唯一实现**（用户 2026-10-22 定）：harness-workspace skill 只描述规则语义；skill 内仍附带的 `governance-lists.py` 尚未改调本命令，过渡期两者输出须逐字节一致（迁移时实测一致）。frontmatter 用行级正则，刻意不用 YAML 解析器；清单头文案仍写「由 `scripts/governance-lists.py` 重生成」，py 删除时统一改。
 - 批次领域集合 = 条目 `modules` ∪ `PROGRESS.md` frontmatter `modules`（`readBatchModules`，清单「所涉领域」与并行闸共用）；`BACKLOG.md` 无「备注」列。
+- 在途批次的计划文件 `schedule/<批次>/PLAN.md` 不算条目，规则见 `packages/harness/README.md`；实现是 `listBatchItems`（`fs-entries.ts`），元闸、条目数、批次领域都经它取条目，归档批次仍用 `listItems`。
 - `check` 并行闸豁免按 skill 批次串：`PROGRESS.md` 的 `after` 链（批次 id = 目录名前缀），同链前驱 / 后继相交不报；after 悬空（schedule ∪ archive 无）/ 分叉 / 成环即违规。
 - `check` 仓间唯一差异 = 领域表来源：`<项目根>/.done-coding/harness/governance/config.json` 的 `domains: { file, section? }`，缺省治理目录下 `MODULES.md` 全文；`governanceDir` 缺省 `docs/governance`，`--dir` 优先。
 - `issue` 经 `git` 子进程在目标仓只提交 issue 文件 + `ISSUE.md`；目标 `ISSUE.md` 有未提交改动即拒绝。目标可写仓名：已存在目录按路径用，否则查注册表，`issueInbox` 为 null 即拒绝。

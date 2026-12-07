@@ -42,3 +42,10 @@ export const listItems = (dir: string): string[] =>
 
 /** 批次进度文件名 */
 export const PROGRESS_FILE = "PROGRESS.md";
+
+/** 在途批次的计划文件名：只在 `schedule/<批次>/` 下有这个含义，内容与格式不限 */
+export const PLAN_FILE = "PLAN.md";
+
+/** 在途批次目录下的条目文件名（`listItems` 再去掉计划文件） */
+export const listBatchItems = (dir: string): string[] =>
+  listItems(dir).filter((name) => name !== PLAN_FILE);
