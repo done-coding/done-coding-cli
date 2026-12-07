@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.7.1-alpha.0](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-harness@0.7.0...@done-coding/cli-harness@0.7.1-alpha.0) (2026-12-07)
+
+### Features
+
+- **harness:** 在途批次目录下的 PLAN.md 是计划文件，不算条目 ([#71](https://github.com/done-coding/done-coding-cli/issues/71)) ([d3aaab4](https://github.com/done-coding/done-coding-cli/commit/d3aaab41a89855cf7a5bb17fae2504b02d8fcbcc))
+
 # [0.7.0](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-harness@0.6.1...@done-coding/cli-harness@0.7.0) (2026-12-01)
 
 ### Features
