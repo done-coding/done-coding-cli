@@ -10,6 +10,6 @@
 
 ## 本仓约定
 
-- 调度领域 `release` 是横向的发版串行点（PR 合入 `release` 分支后由 CI `oidc-release.yml` 执行 lerna publish），[MUST NOT] 写进条目的 `modules`；发版需当轮单独授权，承接会话一次性，不常驻。
+- 调度领域 `release` 是横向的发版串行点（PR 合入 `release` 分支后由 CI `oidc-release.yml` 执行 lerna publish），[MUST NOT] 写进条目的 `modules`；正式发版需当轮单独授权（预发布由会话自己走，见仓根 `AGENTS.md`「发布」），承接会话一次性，不常驻。
 - 批次串用 `after:` 串起；`after` 悬空、分叉或成环，`pnpm gov:check` 报违规。
 - `issue/` 是外部反馈收件箱，分诊由用户触发：读全部正文、实测定位后，当轮移入批次（补 `modules`）、`backlog/` 或 `dropped/` 并重生成清单；[MUST NOT] 批次会话顺手分诊。
