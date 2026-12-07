@@ -4,6 +4,7 @@ import { extractFrontmatter, readField, parseModules } from "./frontmatter";
 import {
   compareCodePoint,
   listItems,
+  listBatchItems,
   listMarkdown,
   listSubdirs,
   PROGRESS_FILE,
@@ -85,10 +86,14 @@ const readEntries = (dir: string, byCreated = false): Entry[] => {
 /**
  * 批次领域集合 = 各条目 `modules` ∪ `PROGRESS.md` frontmatter 的 `modules`。
  * 清单「所涉领域」与并行闸共用本函数，保证同源；PROGRESS 只读 frontmatter（正文常含表格 / 引文）。
+ * `items` 缺省按在途批次取（不含计划文件 `PLAN.md`）；归档批次传 `listItems` 的结果。
  */
-export const readBatchModules = (batchDir: string): Set<string> => {
+export const readBatchModules = (
+  batchDir: string,
+  items: string[] = listBatchItems(batchDir),
+): Set<string> => {
   const modules = new Set<string>();
-  for (const item of listItems(batchDir)) {
+  for (const item of items) {
     const s = fs.readFileSync(path.join(batchDir, item), "utf-8");
     parseModules(readField(s, "modules")).forEach((m) => modules.add(m));
   }
@@ -100,13 +105,18 @@ export const readBatchModules = (batchDir: string): Set<string> => {
   return modules;
 };
 
-const readBatches = (dir: string): Batch[] =>
+/** `list`：批次目录 → 条目文件名（在途批次不含计划文件，归档批次照旧） */
+const readBatches = (
+  dir: string,
+  list: (batchDir: string) => string[],
+): Batch[] =>
   listSubdirs(dir).map((name) => {
     const batchDir = path.join(dir, name);
+    const items = list(batchDir);
     return {
       name,
-      n: listItems(batchDir).length,
-      modules: [...readBatchModules(batchDir)].sort(compareCodePoint),
+      n: items.length,
+      modules: [...readBatchModules(batchDir, items)].sort(compareCodePoint),
     };
   });
 
@@ -123,8 +133,11 @@ const droppedReason = (e: Entry): string =>
 export const renderLists = (root: string): Map<ListFileEnum, string> => {
   const bl = readEntries(path.join(root, GovernanceDirEnum.BACKLOG));
   const dr = readEntries(path.join(root, GovernanceDirEnum.DROPPED));
-  const sc = readBatches(path.join(root, GovernanceDirEnum.SCHEDULE));
-  const ar = readBatches(path.join(root, GovernanceDirEnum.ARCHIVE));
+  const sc = readBatches(
+    path.join(root, GovernanceDirEnum.SCHEDULE),
+    listBatchItems,
+  );
+  const ar = readBatches(path.join(root, GovernanceDirEnum.ARCHIVE), listItems);
   const out = new Map<ListFileEnum, string>();
 
   const issueDir = path.join(root, GovernanceDirEnum.ISSUE);

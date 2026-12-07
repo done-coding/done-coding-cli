@@ -4,6 +4,7 @@ import { parseModules, readFileField } from "./frontmatter";
 import {
   compareCodePoint,
   listItems,
+  listBatchItems,
   listMarkdown,
   listSubdirs,
   PROGRESS_FILE,
@@ -114,6 +115,7 @@ const checkChains = (root: string, batches: string[]): string[] => {
  * 治理闸：元闸 + 并行闸 + 收口形态 + 清单零 diff，返回全部违规（空数组 = 全过）。
  * ---
  * - 元闸：backlog/ 与在途批次的条目 [MUST] 有非空 `modules` 且都已登记——缺数据的并行闸只会恒绿。
+ *   在途批次目录下的 `PLAN.md` 是计划文件，不算条目（archive/ 与 backlog/ 下不享受）。
  * - 批次串：PROGRESS.md 的 `after: <前一批 id>` 串起同窗口多批（批次 id = 目录名 `<id>-<slug>` 前缀）；
  *   after 悬空（schedule / archive 均无）、分叉（两在途批同 after）、成环即违规。
  * - 并行闸：两个在途批次领域集合相交即违规；同一 after 链上（一方是另一方的前驱）豁免。
@@ -137,7 +139,7 @@ export const runChecks = (
       path.join(root, GovernanceDirEnum.BACKLOG, f),
     ),
     ...batches.flatMap((b) =>
-      listItems(path.join(scheduleDir, b)).map((f) =>
+      listBatchItems(path.join(scheduleDir, b)).map((f) =>
         path.join(scheduleDir, b, f),
       ),
     ),

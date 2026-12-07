@@ -83,4 +83,4 @@ WHEN 写 / 审 cli 仓涉文件系统的代码：
 
 ## 发布
 
-- 发版 = PR 合入 `release` 分支后由 CI（`.github/workflows/oidc-release.yml`）执行 lerna version 与 publish from-package；待发布的改动以 `origin/master` 为基压缩为一次提交再合入（用户 2026-11-07 口径）；lerna 按这条提交的 conventional commit 类型给它触及的包定版本，故类型取本次改动中最高的一级（含不兼容改动写 `!` / `BREAKING CHANGE`），正文列出各包的变更要点。[MUST NOT] 在常规任务中发布；发布需另行单次明文授权（push 永不豁免）。
+- 发版 = PR 合入 `release` 分支后由 CI（`.github/workflows/oidc-release.yml`）执行 lerna version 与 publish from-package；待发布的改动以 `origin/master` 为基压缩为一次提交再合入（用户 2026-11-07 口径）；lerna 按这条提交的 conventional commit 类型给它触及的包定版本，故类型取本次改动中最高的一级（含不兼容改动写 `!` / `BREAKING CHANGE`），正文列出各包的变更要点。预发布由会话自己走：改动做完并自测通过后，推功能分支、向 `prerelease` 提 PR 并在检查通过后合并，预发布核对无误再向 `release` 提 PR，不必先问。正式发布留给用户：[MUST NOT] 合并到 `release`，[MUST NOT] 直接推 `master` / `release` / `prerelease`，这两样需用户当次明文同意。

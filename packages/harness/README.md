@@ -48,6 +48,7 @@ DC harness <command>
   - **清单零 diff**：同 `lists -c`。
   - **现状文档闸**：见下方「现状文档闸」。
 - 批次的领域 = 条目 `modules` ∪ 批次 `PROGRESS.md` 的 `modules`。
+- 在途批次目录 `schedule/<批次>/` 下的 `PLAN.md` 是计划文件，不算条目：内容与格式不限，不要求 `modules`，不计入条目数、批次的领域与并行闸。一个批次最多一份；`archive/` 下的批次仍只许 `PROGRESS.md`，`backlog/` 等其他目录下的 `PLAN.md` 照常按条目处理。
 
 项目配置（可选）`<项目根>/.done-coding/harness/governance/config.json`：
 
