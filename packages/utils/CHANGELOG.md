@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.16.0](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-utils@0.15.1...@done-coding/cli-utils@0.16.0) (2026-12-10)
+
+- fix(utils)!: 输出改为直接用 pino 与 chalk，修复 Windows 上加载即报错 (#74) ([906275d](https://github.com/done-coding/done-coding-cli/commit/906275d2d9b1fef1c210ea2cf6cfd4df7f5f0605)), closes [#74](https://github.com/done-coding/done-coding-cli/issues/74)
+
+### BREAKING CHANGES
+
+- cli-utils 导出的 logger 不再支持 logger(类型, …) 调用形式，只保留
+  trace / debug / info / warn / error / fatal 六个方法；outputConsole、logger 的类型
+  改由 cli-utils 自己定义，不再来自 @done-coding/output-core。outputConsole 的用法不变。
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
 ## [0.15.1](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-utils@0.15.0...@done-coding/cli-utils@0.15.1) (2026-12-01)
 
 **Note:** Version bump only for package @done-coding/cli-utils
