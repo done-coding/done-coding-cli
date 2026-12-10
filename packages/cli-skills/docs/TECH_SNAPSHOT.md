@@ -4,7 +4,7 @@
 
 ## 1. 形态
 
-- 本仓 monorepo 成员包（`packages/cli-skills`），ESM only，Vite 构建到 `es/`，类型到 `types/`；Node ≥ 18。
+- 本仓 monorepo 成员包（`packages/cli-skills`），ESM only，Vite 构建到 `es/`，类型到 `types/`；Node ≥ 22.19。
 - bin：`dc-cli-skills`（`es/cli.mjs`）；库导出 `handler` / `createAsSubcommand` / 类型（未挂进主命令 `DC`）。
 - 构建注入：开发依赖 `@done-coding/cli-inject` 使用精确 `workspace:` 版本（以本包 `package.json` 为准），在 `vite.config.ts` 直接调用 `generateFile` + `doneCodingCliConfig` 生成 `src/injectInfo.json`（moduleName = `cli-skills`），build / dev 不依赖 install 时可能尚未生成的 `dc-inject` bin；prebuild 只清理 types。注入仅在 Vite build 阶段执行（含 dev watch），Vitest 加载配置时不写 src。
 - 运行时依赖仅 `@done-coding/cli-utils`（命令构建、`safeCwd`、`safeRemoveDirSync`、交互、输出）。
