@@ -45,7 +45,6 @@
     "@types/node": "^18.0.0",
     "@types/prompts": "^2.4.6",
     "@types/semver": "^7.5.3",
-    "@types/signal-exit": "^4.0.0",
     "@types/yargs": "^17.0.28",
     "rimraf": "^5.0.1",
     "typescript": "^5.8.3",
@@ -54,7 +53,6 @@
     "vitest": "^1.6.1"
   },
   "dependencies": {
-    "@done-coding/output-node": "0.1.2",
     "chalk": "^5.3.0",
     "dayjs": "^1.11.19",
     "json5": "^2.2.3",
@@ -66,7 +64,6 @@
     "pinyin": "^4.0.0",
     "prompts": "^2.4.2",
     "semver": "^7.5.4",
-    "signal-exit": "4.1.0",
     "yargs": "^17.7.2"
   },
   "engines": {
