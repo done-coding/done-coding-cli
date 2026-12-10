@@ -9,14 +9,27 @@ import {
 } from "@/const";
 import { tmpdir, homedir } from "node:os";
 import path from "node:path";
-import {
-  createOutputConsole,
-  createOutputLogFile,
-  OutputConsoleTypeEnum,
-} from "@done-coding/output-node";
+import chalk from "chalk";
+import pino from "pino";
 import { assetIsExits } from "@/file-operate";
 import fs from "node:fs";
 import { dayjs } from "@/time";
+
+/**
+ * 控制台输出类型
+ * ----
+ * 数值随 `consoleLog` 数组经环境变量传给子进程，新旧版本的包可能混跑，[MUST NOT] 改值
+ */
+export enum OutputConsoleTypeEnum {
+  DEBUG = 31,
+  SKIP = 32,
+  INFO = 33,
+  TABLE = 34,
+  STAGE = 35,
+  SUCCESS = 36,
+  WARN = 37,
+  ERROR = 38,
+}
 
 /**
  * 环境配置 在进程中 key的初始值枚举
@@ -316,25 +329,61 @@ export const getParentProcessLogFileName = (): string | undefined => {
   return getApplyConfig().processLogFileNameList[1];
 };
 
+/** 日志文件写入方法：单个参数原样记录（对象并入日志行），多个参数以空格拼成一条消息 */
+export type OutputLogFileMethod = (...messages: unknown[]) => void;
+
 /** 日志文件输出实例 */
-export const logger = (() => {
-  const instance = createOutputLogFile({
-    logFilePath: path.resolve(
-      getLogOutputDir(),
-      getCurrentProcessLogFileName(),
-    ),
-  });
-  /** 标记当前进程是否已写入过文件头 */
-  let isHeaderWritten = false;
-  /** 写入文件头 */
-  if (!isHeaderWritten) {
-    const parentLogName = getParentProcessLogFileName();
-    if (parentLogName) {
-      instance.info(`父进程日志文件: ${parentLogName}`);
-      isHeaderWritten = true;
+export type OutputLogFile = Record<
+  "trace" | "debug" | "info" | "warn" | "error" | "fatal",
+  OutputLogFileMethod
+>;
+
+/**
+ * 日志文件输出实例
+ * ----
+ * pino 写 JSON 行到 `<tmpdir>/<logOutputDir>/<当前进程日志文件名>`，路径在加载时定下。
+ * 首次写入才建文件（不留空文件）；同步写入，进程退出无需 flush。
+ * 日志尽力而为：建文件或写入失败不影响命令本身。
+ */
+export const logger: OutputLogFile = (() => {
+  const logFilePath = path.resolve(
+    tmpdir(),
+    getApplyConfig().logOutputDir,
+    getCurrentProcessLogFileName(),
+  );
+  let instance: pino.Logger | undefined;
+  const getInstance = () => {
+    if (!instance) {
+      instance = pino(
+        { level: "trace" },
+        pino.destination({ dest: logFilePath, sync: true, mkdir: true }),
+      );
+      const parentLogName = getParentProcessLogFileName();
+      if (parentLogName) {
+        instance.info(`父进程日志文件: ${parentLogName}`);
+      }
     }
-  }
-  return instance;
+    return instance;
+  };
+  const createMethod =
+    (level: keyof OutputLogFile): OutputLogFileMethod =>
+    (...messages) => {
+      try {
+        getInstance()[level](
+          messages.length === 1 ? messages[0] : messages.join(" "),
+        );
+      } catch {
+        // 日志写不进去时放弃这一条，不中断命令
+      }
+    };
+  return {
+    trace: createMethod("trace"),
+    debug: createMethod("debug"),
+    info: createMethod("info"),
+    warn: createMethod("warn"),
+    error: createMethod("error"),
+    fatal: createMethod("fatal"),
+  };
 })();
 
 /** 是否允许控制台输出 */
@@ -361,19 +410,94 @@ const isAllowOutputConsoleType = (type: OutputConsoleTypeEnum) => {
   }
 };
 
-/** 控制台输出实例 */
-export const outputConsole = createOutputConsole({
-  isSwitchLogFile: (type) => {
-    if ([OutputConsoleTypeEnum.DEBUG].includes(type)) {
-      return true;
+/** 各输出类型在控制台的颜色（chalk 按终端能力与 NO_COLOR / FORCE_COLOR 自动降级） */
+const OUTPUT_CONSOLE_COLOR_MAP: Record<
+  OutputConsoleTypeEnum,
+  (text: string) => string
+> = {
+  [OutputConsoleTypeEnum.DEBUG]: chalk.gray,
+  [OutputConsoleTypeEnum.SKIP]: chalk.dim,
+  [OutputConsoleTypeEnum.INFO]: chalk.white,
+  [OutputConsoleTypeEnum.TABLE]: chalk.cyan,
+  [OutputConsoleTypeEnum.STAGE]: chalk.blue,
+  [OutputConsoleTypeEnum.SUCCESS]: chalk.greenBright,
+  [OutputConsoleTypeEnum.WARN]: chalk.yellow,
+  [OutputConsoleTypeEnum.ERROR]: chalk.redBright,
+};
+
+/** 输出到控制台（stdout）：字符串参数按类型上色，其余参数原样交给 console */
+/* eslint-disable no-restricted-syntax -- outputConsole 自身的实现：调用方已按 consoleLog 路由，到这里才写 stdout */
+const printToConsole = (type: OutputConsoleTypeEnum, messages: unknown[]) => {
+  if (type === OutputConsoleTypeEnum.TABLE) {
+    const [first] = messages;
+    if (messages.length === 1 && typeof first === "object" && first !== null) {
+      console.table(first);
+    } else {
+      console.table(messages.length > 1 ? messages : [first]);
     }
-    return !isAllowOutputConsoleType(type);
-  },
-  enableColor: true,
-  outputFileFn: (consoleType, ...consoleMessages) => {
-    return logger.info({
-      consoleType: OutputConsoleTypeEnum[consoleType],
-      consoleMessages,
+    return;
+  }
+  const color = OUTPUT_CONSOLE_COLOR_MAP[type];
+  console.log(
+    ...messages.map((message) =>
+      typeof message === "string" ? color(message) : message,
+    ),
+  );
+};
+/* eslint-enable no-restricted-syntax */
+
+/**
+ * 按类型输出一条消息
+ * ----
+ * debug 只进日志文件；`consoleLog` 不放行的类型改写日志文件（如 MCP stdio 须保持 stdout 干净）
+ */
+const emitOutputConsole = (
+  type: OutputConsoleTypeEnum,
+  ...messages: unknown[]
+) => {
+  if (type === OutputConsoleTypeEnum.DEBUG || !isAllowOutputConsoleType(type)) {
+    logger.info({
+      consoleType: OutputConsoleTypeEnum[type],
+      consoleMessages: messages,
     });
-  },
+    return;
+  }
+  printToConsole(type, messages);
+};
+
+/** 控制台输出方法 */
+export type OutputConsoleMethod = (...messages: unknown[]) => void;
+
+/** 控制台输出实例：可按类型调用，也可用各类型的同名小写方法 */
+export type OutputConsole = typeof emitOutputConsole &
+  Record<
+    | "debug"
+    | "skip"
+    | "info"
+    | "table"
+    | "stage"
+    | "success"
+    | "warn"
+    | "error",
+    OutputConsoleMethod
+  >;
+
+/** 控制台输出实例 */
+export const outputConsole: OutputConsole = Object.assign(emitOutputConsole, {
+  debug: (...messages: unknown[]) =>
+    emitOutputConsole(OutputConsoleTypeEnum.DEBUG, ...messages),
+  skip: (...messages: unknown[]) =>
+    emitOutputConsole(OutputConsoleTypeEnum.SKIP, ...messages),
+  info: (...messages: unknown[]) =>
+    emitOutputConsole(OutputConsoleTypeEnum.INFO, ...messages),
+  table: (...messages: unknown[]) =>
+    emitOutputConsole(OutputConsoleTypeEnum.TABLE, ...messages),
+  stage: (...messages: unknown[]) =>
+    emitOutputConsole(OutputConsoleTypeEnum.STAGE, ...messages),
+  success: (...messages: unknown[]) =>
+    emitOutputConsole(OutputConsoleTypeEnum.SUCCESS, ...messages),
+  warn: (...messages: unknown[]) =>
+    emitOutputConsole(OutputConsoleTypeEnum.WARN, ...messages),
+  error: (...messages: unknown[]) =>
+    emitOutputConsole(OutputConsoleTypeEnum.ERROR, ...messages),
 });

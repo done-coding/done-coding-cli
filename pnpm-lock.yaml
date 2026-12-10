@@ -879,9 +879,6 @@ importers:
 
   packages/utils:
     dependencies:
-      "@done-coding/output-node":
-        specifier: 0.1.2
-        version: 0.1.2(chalk@5.6.2)(pino@8.17.2)(signal-exit@4.1.0)
       chalk:
         specifier: ^5.3.0
         version: 5.6.2
@@ -915,9 +912,6 @@ importers:
       semver:
         specifier: ^7.5.4
         version: 7.8.0
-      signal-exit:
-        specifier: 4.1.0
-        version: 4.1.0
       yargs:
         specifier: ^17.7.2
         version: 17.7.2
@@ -946,9 +940,6 @@ importers:
       "@types/semver":
         specifier: ^7.5.3
         version: 7.5.3
-      "@types/signal-exit":
-        specifier: ^4.0.0
-        version: 4.0.0
       "@types/yargs":
         specifier: ^17.0.28
         version: 17.0.33
@@ -1438,24 +1429,6 @@ packages:
         integrity: sha512-oUm/NBKzM41q1gR0nUPmcmc9KuelDJsnGNqn5xnXb0Pruh1PKtW5MiQ78esjWds3KYPQxHsLHZtd+j48oAif/A==,
       }
     engines: { node: ">=18.0.0" }
-
-  "@done-coding/output-core@0.1.2":
-    resolution:
-      {
-        integrity: sha512-kXHswUwk5fUaKz29O6gaiDQqopVT4b/BL97abrTRw4uuFmb4HJjZwEEvQwo4JlEQx+vmlDrk823tB6CYaY3VWA==,
-      }
-    engines: { node: ">=18.0.0" }
-
-  "@done-coding/output-node@0.1.2":
-    resolution:
-      {
-        integrity: sha512-ObjjZJQbH57BI1RXx4B+8kBWrglYX5Qu6OumC3ItXUhpHbT3yNcGjpuxl04MdEPFd/Gq9K48nxCr4n1SKBO9qA==,
-      }
-    engines: { node: ">=18.0.0" }
-    peerDependencies:
-      chalk: ^5.3.0
-      pino: ^8.17.2
-      signal-exit: ^4.1.0
 
   "@done-coding/request-axios@1.2.2":
     resolution:
@@ -3472,13 +3445,6 @@ packages:
       {
         integrity: sha512-OxepLK9EuNEIPxWNME+C6WwbRAOOI2o2BaQEGzz5Lu2e4Z5eDnEo+/aVEDMIXywoJitJ7xWd641wrGLZdtwRyw==,
       }
-
-  "@types/signal-exit@4.0.0":
-    resolution:
-      {
-        integrity: sha512-jedWBlHic/rm8C/i+e/U1gVhYPsfNC8KLhzziglnPupn7fBIit/4a/Cp3IGgvigRdHT/trnm4J+osWameksqrw==,
-      }
-    deprecated: This is a stub types definition. signal-exit provides its own type definitions, so you do not need this installed.
 
   "@types/unist@2.0.11":
     resolution:
@@ -11038,15 +11004,6 @@ snapshots:
     dependencies:
       ajv: 8.20.0
 
-  "@done-coding/output-core@0.1.2": {}
-
-  "@done-coding/output-node@0.1.2(chalk@5.6.2)(pino@8.17.2)(signal-exit@4.1.0)":
-    dependencies:
-      "@done-coding/output-core": 0.1.2
-      chalk: 5.6.2
-      pino: 8.17.2
-      signal-exit: 4.1.0
-
   "@done-coding/request-axios@1.2.2(axios@1.18.1)":
     dependencies:
       "@done-coding/request-base": 1.2.2
@@ -12241,10 +12198,6 @@ snapshots:
   "@types/retry@0.12.0": {}
 
   "@types/semver@7.5.3": {}
-
-  "@types/signal-exit@4.0.0":
-    dependencies:
-      signal-exit: 4.1.0
 
   "@types/unist@2.0.11": {}
 
