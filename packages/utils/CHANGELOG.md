@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.17.0](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-utils@0.16.0...@done-coding/cli-utils@0.17.0) (2026-12-10)
+
+- fix!: 各包要求 Node.js ≥ 22.19，主命令与 dex 版本不够时启动即提示 (#76) ([525322e](https://github.com/done-coding/done-coding-cli/commit/525322e973c65ddc60e2c7955ab59a13234e81c4)), closes [#76](https://github.com/done-coding/done-coding-cli/issues/76)
+
+### BREAKING CHANGES
+
+- 不再支持 Node.js 18、20 及 22.19 以下的 22.x。在这些版本上
+  done-coding 与 dex 启动即提示并退出 1；安装各包时 npm / pnpm 给出 EBADENGINE 警告。
+
+Co-authored-by: JustSoSu <cm.soar@qq.com>
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+
 # [0.16.0](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-utils@0.15.1...@done-coding/cli-utils@0.16.0) (2026-12-10)
 
 - fix(utils)!: 输出改为直接用 pino 与 chalk，修复 Windows 上加载即报错 (#74) ([906275d](https://github.com/done-coding/done-coding-cli/commit/906275d2d9b1fef1c210ea2cf6cfd4df7f5f0605)), closes [#74](https://github.com/done-coding/done-coding-cli/issues/74)
