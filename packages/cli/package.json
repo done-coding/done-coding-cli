@@ -1,6 +1,6 @@
 {
   "name": "done-coding",
-  "version": "0.24.8",
+  "version": "0.24.9-alpha.0",
   "description": "done-coding命令行工具",
   "private": false,
   "module": "es/cli.mjs",
@@ -51,19 +51,19 @@
     "vite-plugin-dts": "^3.6.0"
   },
   "dependencies": {
-    "@done-coding/cli-cc-switch": "workspace:0.6.4",
-    "@done-coding/cli-component": "workspace:0.7.5",
-    "@done-coding/cli-config": "workspace:0.3.4",
-    "@done-coding/cli-dex": "workspace:0.3.5",
-    "@done-coding/cli-extract": "workspace:0.3.5",
+    "@done-coding/cli-cc-switch": "workspace:0.6.5-alpha.0",
+    "@done-coding/cli-component": "workspace:0.7.6-alpha.0",
+    "@done-coding/cli-config": "workspace:0.3.5-alpha.0",
+    "@done-coding/cli-dex": "workspace:0.3.6-alpha.0",
+    "@done-coding/cli-extract": "workspace:0.3.6-alpha.0",
     "@done-coding/cli-generator": "workspace:*",
-    "@done-coding/cli-git": "workspace:0.8.4",
+    "@done-coding/cli-git": "workspace:0.8.5-alpha.0",
     "@done-coding/cli-harness": "workspace:*",
-    "@done-coding/cli-inject": "workspace:0.7.4",
-    "@done-coding/cli-publish": "workspace:0.9.4",
-    "@done-coding/cli-template": "workspace:0.14.2",
-    "@done-coding/cli-utils": "workspace:0.16.0",
-    "create-done-coding": "workspace:0.22.3"
+    "@done-coding/cli-inject": "workspace:0.7.5-alpha.0",
+    "@done-coding/cli-publish": "workspace:0.9.5-alpha.0",
+    "@done-coding/cli-template": "workspace:0.14.3-alpha.0",
+    "@done-coding/cli-utils": "workspace:0.16.1-alpha.0",
+    "create-done-coding": "workspace:0.22.4-alpha.0"
   },
   "engines": {
     "node": ">=22.19.0"

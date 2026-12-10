@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.3.6-alpha.0](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-extract@0.3.5...@done-coding/cli-extract@0.3.6-alpha.0) (2026-12-10)
+
+- fix!: 各包要求 Node.js ≥ 22.19，主命令与 dex 版本不够时启动即提示 (#75) ([f9eadbd](https://github.com/done-coding/done-coding-cli/commit/f9eadbd8fdcd632991e9187850566ee11be90df6)), closes [#75](https://github.com/done-coding/done-coding-cli/issues/75)
+
+### BREAKING CHANGES
+
+- 不再支持 Node.js 18、20 及 22.19 以下的 22.x。在这些版本上
+  done-coding 与 dex 启动即提示并退出 1；安装各包时 npm / pnpm 给出 EBADENGINE 警告。
+
+Co-authored-by: JustSoSu <cm.soar@qq.com>
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+
 ## [0.3.5](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-extract@0.3.4...@done-coding/cli-extract@0.3.5) (2026-12-10)
 
 **Note:** Version bump only for package @done-coding/cli-extract
