@@ -3,9 +3,12 @@ import path from "node:path";
 import dts from "vite-plugin-dts";
 import pkg from "./package.json";
 import { builtinModules } from "node:module";
-import { generateFile } from "@done-coding/cli-inject";
+import { generateFile, InjectTypeEnum } from "@done-coding/cli-inject";
 
-generateFile();
+// engines.node 供 bin 入口在加载子命令前检查 Node 版本
+generateFile({
+  keyConfigMap: { "engines.node": { type: InjectTypeEnum.READ } },
+});
 
 export default defineConfig(({ command, mode }) => {
   const isPro = command === "build" && mode !== "hotBuild";
