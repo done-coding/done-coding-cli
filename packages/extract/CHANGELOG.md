@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.3.5-alpha.0](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-extract@0.3.4...@done-coding/cli-extract@0.3.5-alpha.0) (2026-12-10)
+
+**Note:** Version bump only for package @done-coding/cli-extract
+
 ## [0.3.4](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-extract@0.3.3...@done-coding/cli-extract@0.3.4) (2026-12-01)
 
 **Note:** Version bump only for package @done-coding/cli-extract
