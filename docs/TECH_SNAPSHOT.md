@@ -44,7 +44,7 @@
 | npm registry | HTTPS | 包发布、依赖安装 |
 | GitHub / Gitee / GitLab / Bitbucket | HTTPS / SSH（git clone） | 模板仓库、用户仓库克隆 |
 | Gitee（done-coding-cli-assets-config） | HTTPS（git clone） | 工程化配置资产拉取 |
-| Node.js runtime（>= 18） | 进程环境 | 执行环境 |
+| Node.js runtime（>= 22.19.0） | 进程环境 | 执行环境 |
 | MCP（Model Context Protocol） | hijack：环境变量 + stdin/stdout；MCP server：`@modelcontextprotocol/sdk` stdio transport | AI agent 驱动（hijack 子进程 / `dc-mcp` server 的 Tools/Resources/Prompts） |
 | Claude Code CLI（`claude`） | 子进程 spawn | cc-switch 注入 profile env 后启动，非 `--meta-*` 参数原样透传 |
 | `@earendil-works/pi-coding-agent`（锁 0.84.1） | 进程内调用 `main()` | Dex 的编码智能体基座（不改源码，工具经 extensionFactories 注入） |
@@ -55,7 +55,7 @@
 | 层面 | 选型 | 版本 |
 |---|---|---|
 | 语言 | TypeScript | ^5.8.3 |
-| 运行时 | Node.js | >= 18.0.0（cli-dex >= 22.19.0） |
+| 运行时 | Node.js | >= 22.19.0（各包一致；`done-coding` 与 `dex` 的 bin 入口先检查版本再加载其余模块） |
 | 模块系统 | ESM（`"type": "module"`） | — |
 | 包管理 | pnpm（workspaces） | — |
 | 版本管理 | Lerna（independent mode） | 以根 `package.json` 为准 |
@@ -525,7 +525,7 @@ create Resources（隔离重构后）:
 | **状态** | `活跃` |
 | **决策** | `@done-coding/cli-harness` 的现状文档闸依赖 `markdownlint`（`^0.37.4`，许可证 MIT，作者 David Anson）：解析、单行长度（内置规则 MD013，`strict`，表格与代码块豁免）、规则执行与报行号都交给它。本包只写「不许出现的模式」表（版本号、批次号、十六进制串）和从治理目录取批次号，以一条 markdownlint 自定义规则接入 |
 | **比较过** | ① `markdownlint-rule-search-replace`（MIT）：模式可配，但只能整体跳过「代码块 + 行内代码」或都不跳；现状文档里的提交号多写在行内代码里，跳过会漏报，且每处命中报一条，与「一行一条」的报错不合，故只取 markdownlint 本体。② remark-lint（MIT）：基于 unified，行长规则不区分表格与代码块，模式规则仍要自写插件。③ textlint（MIT）：偏自然语言校对，依赖面大（含配置加载器等），且要求 Node ≥ 22.12 |
-| **版本** | markdownlint 0.38 起要求 Node ≥ 20、0.42 要求 Node ≥ 22；harness 声明 `engines.node >= 18`，故取仍支持 Node 18 的 0.37 线。抬高 harness 的 Node 下限后可升到最新版 |
+| **版本** | markdownlint 0.38 起要求 Node ≥ 20、0.42 要求 Node ≥ 22；当前钉在 0.37 线。harness 已要求 Node ≥ 22.19，可升到最新版 |
 | **注意** | MD013 按 UTF-16 码元计长度：送检前把 BMP 外的字符换成单个占位，保持「按字符计」；关掉 markdownlint 的行内注释开关（`noInlineConfig`），文档里写 `markdownlint-disable` 关不掉本闸；front matter 照查 |
 | **背景** | 解析 Markdown、识别表格与代码块、报行号是通用机制，不自写；先前自写的行分类已删除 |
 

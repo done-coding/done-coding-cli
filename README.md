@@ -18,7 +18,7 @@ done-coding create my-project
 
 `done-coding`、`DC`、`dc-cli` 是同一个入口。未安装主包时，也可用 `npm create done-coding my-project` 创建项目。
 
-主包及多数工具要求 Node.js >= 18；Dex 要求 Node.js >= 22.19.0。使用 Dex 时请按较高版本准备环境。
+主包与各工具都要求 Node.js >= 22.19.0；版本不够时 `done-coding` 与 `dex` 启动即提示并退出。
 
 ## 选择工具
 

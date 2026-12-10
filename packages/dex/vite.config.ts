@@ -4,7 +4,7 @@ import path from "node:path";
 import dts from "vite-plugin-dts";
 import pkg from "./package.json";
 import { builtinModules } from "node:module";
-import { generateFile } from "@done-coding/cli-inject";
+import { generateFile, InjectTypeEnum } from "@done-coding/cli-inject";
 import { doneCodingCliConfig } from "@done-coding/cli-inject/helpers";
 
 // build/dev 时同步生成 src/injectInfo.json（对齐 mcp/cc-switch，不依赖 prebuild 的 dc-inject bin）
@@ -12,6 +12,8 @@ generateFile({
   config: doneCodingCliConfig,
   keyConfigMap: {
     "cliConfig.moduleName": "dex",
+    // 供 bin 入口在加载 coding-agent 前检查 Node 版本
+    "engines.node": { type: InjectTypeEnum.READ },
   },
 });
 

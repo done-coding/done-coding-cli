@@ -25,7 +25,7 @@ pnpm add -D done-coding --allow-build=done-coding --allow-build=@google/genai --
 
 `pnpm add -g done-coding` 全局安装只提示脚本被忽略，退出码为 0，无需额外参数。
 
-多数命令要求 Node.js >= 18；Dex 要求 >= 22.19.0。
+要求 Node.js >= 22.19.0；版本不够时启动即提示所需版本与当前版本，并以退出码 1 结束。
 
 ## 主包与独立命令
 

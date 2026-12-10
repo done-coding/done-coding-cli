@@ -273,7 +273,7 @@ DC dex
 
 ### 环境
 
-- Node.js >= 18.0.0（`@done-coding/cli-dex` 要求 >= 22.19.0）
+- Node.js >= 22.19.0（各包一致）
 - pnpm（`preinstall` 脚本强制 `npx only-allow pnpm`）
 - 跨平台：Windows / macOS / Linux
 
