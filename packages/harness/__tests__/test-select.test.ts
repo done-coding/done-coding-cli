@@ -64,7 +64,7 @@ const FILES: Record<string, string> = {
 
 let repo = "";
 afterEach(() => {
-  cleanup(repo);
+  if (repo) cleanup(repo);
   repo = "";
 });
 
@@ -272,6 +272,7 @@ describe("TS/JS 适配器", () => {
           listed,
         );
         cleanup(repo);
+        repo = "";
       }
     },
   );
