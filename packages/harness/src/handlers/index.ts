@@ -26,6 +26,10 @@ import {
   handler as scopeHandler,
   commandCliInfos as scopeCommandCliInfos,
 } from "./scope";
+import {
+  handler as testsHandler,
+  commandCliInfo as testsCommandCliInfo,
+} from "./tests";
 import injectInfo from "@/injectInfo.json";
 import { SubcommandEnum } from "@/types";
 import {
@@ -43,6 +47,7 @@ export {
   instructionsHandler,
   ownersHandler,
   catalogHandler,
+  testsHandler,
 };
 
 /** 导出供外部 export 使用，cli 内部不会通过该方法调用各子命令方法 */
@@ -72,6 +77,9 @@ export const handler = async (
     case SubcommandEnum.CATALOG: {
       return catalogHandler(argv);
     }
+    case SubcommandEnum.TESTS: {
+      return testsHandler(argv);
+    }
     default: {
       throw new Error(`不支持的命令 ${command}`);
     }
@@ -87,6 +95,7 @@ export const commandCliInfo: Omit<CliInfo, "usage"> = {
     listsCommandCliInfo,
     checkCommandCliInfo,
     ownersCommandCliInfo,
+    testsCommandCliInfo,
     catalogCommandCliInfo,
     instructionsCommandCliInfo,
     issueCommandCliInfo,

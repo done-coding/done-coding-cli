@@ -6,6 +6,7 @@ import { validateGates, type GatesConfig } from "./gates";
 import type { ImportsConfig } from "./imports";
 import type { InstructionsConfig } from "./instructions";
 import type { OwnershipConfig } from "./ownership";
+import type { TestsConfig } from "./test-select";
 import {
   resolveStateDocs,
   type ResolvedStateDocs,
@@ -28,6 +29,8 @@ export interface HarnessConfig {
   ownership?: OwnershipConfig;
   /** 引用闸：分段启用范围 */
   imports?: ImportsConfig;
+  /** 测试按改动触发（`dc-harness tests`） */
+  tests?: TestsConfig;
   /** 现状文档检查：逐项关掉（false）或调单行长度上限，缺省全开 */
   stateDocs?: StateDocsConfig;
 }
@@ -63,6 +66,7 @@ export interface GovernanceContext {
   gates: GatesConfig;
   ownership?: OwnershipConfig;
   imports?: ImportsConfig;
+  tests?: TestsConfig;
   /** 现状文档检查（已补全缺省） */
   stateDocs: ResolvedStateDocs;
 }
@@ -89,6 +93,10 @@ export const resolveGovernance = (
     ["ownership.extensions", ownership?.extensions],
     ["imports.include", imports?.include],
     ["imports.tests", imports?.tests],
+    ["tests.contracts", config.tests?.contracts],
+    ["tests.global", config.tests?.global],
+    ["tests.ignore", config.tests?.ignore],
+    ["tests.runnerArgs", config.tests?.runnerArgs],
   ];
   for (const [key, value] of lists) {
     if (
@@ -111,6 +119,7 @@ export const resolveGovernance = (
     gates: validateGates(config.gates),
     ownership,
     imports,
+    tests: config.tests,
     stateDocs: resolveStateDocs(config.stateDocs),
   };
 };
