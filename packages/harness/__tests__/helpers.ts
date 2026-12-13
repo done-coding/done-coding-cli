@@ -23,9 +23,14 @@ export const entry = (fields: Record<string, string>, body = ""): string =>
     .map(([k, v]) => `${k}: ${v}`)
     .join("\n")}\n---\n${body}`;
 
-/** 删除临时目录 */
+/**
+ * 删除临时目录。空串跳过：`fs.rmSync("")` 在部分平台 / Node 版本上会按当前目录处理，
+ * 递归删掉测试进程的工作目录（CI 上曾因此让并行跑的其他包找不到依赖）。
+ */
 export const cleanup = (...dirs: string[]): void => {
-  for (const dir of dirs) fs.rmSync(dir, { recursive: true, force: true });
+  for (const dir of dirs) {
+    if (dir) fs.rmSync(dir, { recursive: true, force: true });
+  }
 };
 
 /** 临时 git 仓夹具：写文件并 `git add`（代码类闸只认跟踪文件） */

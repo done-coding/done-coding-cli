@@ -14,6 +14,8 @@ export enum SubcommandEnum {
   OWNERS = "owners",
   /** 能力目录 */
   CATALOG = "catalog",
+  /** 按改动选测试 */
+  TESTS = "tests",
 }
 
 /** scope 子动作 */
@@ -103,5 +105,24 @@ export interface CatalogOptions {
 
 /** instructions 选项 */
 export interface InstructionsOptions {
+  json?: boolean;
+}
+
+/** tests 选项 */
+export interface TestsOptions extends GovernanceDirOptions {
+  /** 以暂存区的改动为准（pre-commit 用） */
+  staged?: boolean;
+  /** 与此提交比较（改动 = 该提交到工作区） */
+  base?: string;
+  /** 全量（合并、节点流水线用） */
+  full?: boolean;
+  /** 选好后直接执行测试命令，退出码随测试 */
+  run?: boolean;
+  /** 额外的契约文件模式（可多次） */
+  contract?: string[];
+  /** 额外声明不影响任何测试的文件模式（可多次），与配置 `tests.ignore` 合并 */
+  ignore?: string[];
+  /** 同时给出选出数 / 全部测试数 */
+  stats?: boolean;
   json?: boolean;
 }

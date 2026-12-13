@@ -4,7 +4,7 @@
 
 ## 技术快照
 
-- 状态：**已实现** `lists` / `check` / `owners` / `catalog` / `instructions` / `issue` / `scope`（`packages/harness`，bin `dc-harness`，主 CLI 挂载为 `DC harness`）；当前版本以 `packages/harness/package.json` 为准。
+- 状态：**已实现** `lists` / `check` / `owners` / `tests` / `catalog` / `instructions` / `issue` / `scope`（`packages/harness`，bin `dc-harness`，主 CLI 挂载为 `DC harness`）；当前版本以 `packages/harness/package.json` 为准。
 - 结构：`src/core/` 放各能力与原语，`src/handlers/` 是各子命令的 cli 边界（退出码落 `process.exitCode`；`scope` 为 `scope list|check|register` 三个动作）。
   - 能力：`lists` 清单渲染 · `instructions` 指令预算与兼容入口 · `check` 治理闸 · `gates` 代码类三闸编排 · `ownership` 归属 · `imports` 引用扫描与边界 · `seams` 缺口表 · `catalog` 能力目录。
   - 另有 `issue` 跨仓提单 · `scope` 仓库注册表 · `config` 配置解析；原语 `glob` / `md-table` / `git-files` / `frontmatter` / `fs-entries`。
@@ -32,6 +32,11 @@
   - 引用扫描 TS/JS（tsconfig paths、相对 extends）、Vue/Svelte（只扫 `<script>` 块）与 Python（相对导入、src 布局；字符串与注释不算；测试模块找不到时按 pytest 测试基准目录解析）。
   - `imports.include` 分段启用；public 条目可加 `骨架:` / `测试:` 前缀限定使用方（测试文件缺省按路径认，`imports.tests` 可替换）。
   - 可选 `imports.exportedNames`（缺省关）：跨归属 `from X import name` 须在 `__all__` 内。
+- `tests [--staged | --base <提交>] [--full] [--run] [--contract <模式>…] [--ignore <模式>…] [--stats] [--json]`：测试按改动触发，规则与配置 `tests` 见 `packages/harness/README.md`，选型见决策记录 0003。
+  - 结构：`src/core/test-select/`；`adapter.ts` 的 `LanguageAdapter` 是语言相关的一层（测试根、依赖图选测试、全部测试、执行命令），`js.ts` 是 TS / JS + vitest 实现，`adapters.ts` 登记。选择逻辑 `select.ts` 与领域表读取 `domains.ts` 不含语言相关代码。
+  - 依赖图取自测试框架：`vitest list --filesOnly --changed <基准>`，不自己解析 import；用目标仓自己的 vitest，本包不依赖它。
+  - 契约取 `public` 列 / 配置 `tests.contracts` / `--contract`；使用方取 `依赖` 列的直接依赖；领域表列名在 `paths` 之外兼容 `路径`、`落点`。
+  - 改全局文件、未知非代码文件、无主契约文件时给全量；只改文档不跑。
 - `owners [文件…] [--unowned] [--json]`：各归属代码文件数 / 全部无主文件 / 指定文件归属；不要求骨架表已建，供存量仓对齐用。
 - `catalog`：能力目录，现取不存清单。npm 官方源按维护者检索（维护者取自本包自身 maintainers，只收同一 GitHub 组织的仓），逐包读 latest。
   - 额外来源：使用者配置 `~/.done-coding/harness/catalog/config.json`（`DC_HARNESS_CATALOG_CONFIG` / `--config` 可改）。
@@ -40,7 +45,7 @@
   - 系列 = 仓；概述取注册表定位，否则取同名聚合包描述；聚合 = dependencies 含 ≥ 2 个同系列包，peer 标「须搭配」。
   - `--installed` 查当前项目（同版本发布的系列装得不一致即提示；npm 未比对时按本包、本机仓与配置的作用域补列）。
   - `--check` 在本机落后 npm / 缺描述 / 缺概述 / 清单读取失败或未比对时退 1。取数用全局 fetch（不读 npmrc，`--registry` 可换），网络错误退避重试。
-- 测试：vitest 93 例（夹具全在临时目录，issue 用临时 git 仓与注入 / mock 的 home，scope 用临时注册表）。
+- 测试：vitest（夹具全在临时目录，issue 用临时 git 仓与注入 / mock 的 home，scope 用临时注册表）。
 
 ## 业务快照
 
