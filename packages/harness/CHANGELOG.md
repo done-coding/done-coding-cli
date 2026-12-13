@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.9.1-alpha.0](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-harness@0.9.0...@done-coding/cli-harness@0.9.1-alpha.0) (2026-12-13)
+
+### Features
+
+- **harness:** 新增 tests 子命令，测试按改动触发 ([#77](https://github.com/done-coding/done-coding-cli/issues/77)) ([dcdd023](https://github.com/done-coding/done-coding-cli/commit/dcdd0235ae2ad6dcae688a15264494987b4654e3))
+
 # [0.9.0](https://github.com/done-coding/done-coding-cli/compare/@done-coding/cli-harness@0.8.1...@done-coding/cli-harness@0.9.0) (2026-12-10)
 
 - fix!: 各包要求 Node.js ≥ 22.19，主命令与 dex 版本不够时启动即提示 (#76) ([525322e](https://github.com/done-coding/done-coding-cli/commit/525322e973c65ddc60e2c7955ab59a13234e81c4)), closes [#76](https://github.com/done-coding/done-coding-cli/issues/76)

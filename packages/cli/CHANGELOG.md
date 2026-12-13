@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.25.1-alpha.0](https://github.com/done-coding/done-coding-cli/compare/done-coding@0.25.0...done-coding@0.25.1-alpha.0) (2026-12-13)
+
+**Note:** Version bump only for package done-coding
+
 # [0.25.0](https://github.com/done-coding/done-coding-cli/compare/done-coding@0.24.8...done-coding@0.25.0) (2026-12-10)
 
 - fix!: 各包要求 Node.js ≥ 22.19，主命令与 dex 版本不够时启动即提示 (#76) ([525322e](https://github.com/done-coding/done-coding-cli/commit/525322e973c65ddc60e2c7955ab59a13234e81c4)), closes [#76](https://github.com/done-coding/done-coding-cli/issues/76)
