@@ -32,6 +32,7 @@ fi
 | 改了 `backlog/` `schedule/` `archive/` `dropped/` `issue/` 下任何条目 / 批次 | `done-coding harness lists`                          |
 | 下发批次前、交付收口前、提交治理改动前                                       | `done-coding harness check`                          |
 | 对齐领域归属：查无主文件 / 某文件归谁                                        | `done-coding harness owners [--unowned] [文件…]`     |
+| 提交前只跑受改动影响的测试（pre-commit）/ 合并与节点跑全量                   | `done-coding harness tests --staged --run` / `tests --full --run` |
 | 用户明确要求给**另一个仓**（本治理目录管辖之外）提 issue                     | `done-coding harness issue <仓名或仓根>`             |
 | 查哪些仓收 issue / 某仓是做什么的                                            | `done-coding harness scope list --inbox`             |
 | 把本仓登记进仓库注册表 / 校验注册表                                          | `done-coding harness scope register` / `scope check` |

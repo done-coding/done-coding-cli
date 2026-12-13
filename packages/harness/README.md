@@ -30,6 +30,7 @@ DC harness <command>
 | `dc-harness check [-d <dir>] [--strict]`                                                             | 治理闸：元闸 + 并行闸 + 收口形态 + 清单零 diff + 现状文档形状，及归属 / 引用 / 缺口表闸；任一不过退出码 1 |
 | `dc-harness catalog [--json] [--installed] [--check] [--offline] [--registry <源>] [--config <文件>]` | 能力目录：done-coding 已发布包 + 配置的额外来源 + 注册表里本机仓的包，按仓分系列；`--installed` 查当前项目；`--check` 过期即红 |
 | `dc-harness owners [文件…] [--unowned] [--json]`                                                     | 代码归属查询：各领域 / 共享骨架的代码文件数、无主文件清单、指定文件的归属               |
+| `dc-harness tests [--staged \| --base <提交>] [--full] [--run] [--contract <模式>…] [--ignore <模式>…] [--stats] [--json]` | 测试按改动触发：给出改动影响的领域、是否碰到契约、该跑的测试命令；`--staged --run` 放进 pre-commit，`--full` 用于合并与节点 |
 | `dc-harness issue <仓名或仓根> -t <标题> -s <slug> -b <正文文件>`                                    | 向另一仓的 issue 收件箱提单                                                             |
 | `dc-harness scope list [--inbox] [--json]`                                                           | 列出仓库注册表里登记的仓                                                                |
 | `dc-harness scope check`                                                                             | 校验注册表                                                                              |
@@ -91,6 +92,56 @@ DC harness <command>
 ```
 
 `lineLength` 为正整数或 `false`，`versions` / `batchIds` / `hashes` 为布尔值，`block` 取 `lineLength` / `batchIds` / `hashes` / `versions`（须是已开启的项）；写了未知字段或类型不对即报错。
+
+## tests：测试按改动触发
+
+提交时只跑受这次改动影响的测试；碰到契约时扩大到使用方；合并与节点上跑全量。第一轮支持 TS / JS（测试框架 vitest）。
+
+```bash
+dc-harness tests --staged --run     # pre-commit：按暂存区的改动选测试并执行，退出码随测试
+dc-harness tests                    # 只给出方案：改动对应的领域、是否碰到契约、测试命令（相对 HEAD 的工作区改动）
+dc-harness tests --base origin/master --json   # 与某提交比较，机器可读
+dc-harness tests --full --run       # 合并 / 节点：全量
+```
+
+输出三样：影响的领域（改动文件按领域表 `paths` 归属）；是否碰到契约；测试命令。`--staged` 以暂存区为准选领域与契约，vitest 的依赖图相对 HEAD 计算，暂存区以外的未提交改动也会被算进去（只会多跑，不会漏）。
+
+选法（宁多跑，不漏）：
+
+| 改了什么 | 跑什么 |
+| --- | --- |
+| 没有改动 / 只改文档（`.md` `.mdx` `.txt`、LICENSE、CHANGELOG） | 不跑 |
+| 仓根的依赖清单、锁文件、`tsconfig*`、`vite.config.*`、`vitest.config.*`、`vitest.workspace.*`、配置 `tests.global` | 全量 |
+| 既不是代码也不是文档、又不属于任何领域的文件（可能被测试运行时读取） | 全量 |
+| 子目录里的 `package.json` / `tsconfig*` / vite、vitest 配置 | 该测试根（含 vitest 配置的目录）全量 |
+| 属于某领域的非代码文件（夹具、数据） | 该领域路径下的全部测试 |
+| 代码文件 | vitest 的模块图选出的受影响测试（`vitest list --filesOnly --changed <基准>`，与 `vitest related` 同源） |
+| 契约文件 | 以上，再加依赖该契约所属领域的使用方领域的全部测试 |
+
+- **契约怎么认**：领域表 `public` 列里的文件（与引用闸共用同一列，`骨架:` / `测试:` 前缀照旧可写）、配置 `tests.contracts`、命令行 `--contract`。三处都没声明 = 不做契约扩大，输出写「未碰到」。契约文件不属于任何领域时无法定使用方，按全量。
+- **使用方**：领域表 `依赖` 列里写了契约所属领域的领域（直接依赖）。
+- **领域与路径**：读治理目录领域表的 `paths`（兼容 `路径`、`落点` 列名）、`验证命令`、`依赖`、`public` 列与共享骨架表；领域优先于骨架，同层取最具体的模式。没有治理目录或领域表时只靠 vitest 的依赖图并给出提示。
+- **测试根**：含 `vitest.config.*` / `vitest.workspace.*`、或 `package.json` 依赖 vitest 的目录；每个测试根在自己目录里用自己的 vitest 列出受影响的测试，所以目标仓须已安装依赖。
+- vitest 2.1.0 以前（含 2.0.x）没有 `list --filesOnly`：不列出受影响的测试，改为输出 `vitest related --run <改动文件>`，由框架在执行时选，并提示选出数未知。
+- 命令用仓内 `node_modules/.bin/vitest` 执行，展示的命令按仓里的锁文件写成 `pnpm exec vitest run …` 或 `npx vitest run …`，参数是显式的测试文件。
+
+配置（同上面的项目配置文件）：
+
+```json
+{
+  "tests": {
+    "contracts": ["packages/contracts/**"],
+    "global": ["scripts/ci/**"],
+    "ignore": ["docs-site/**"],
+    "runnerArgs": ["--maxWorkers=1"],
+    "language": "js"
+  }
+}
+```
+
+`ignore`（命令行 `--ignore` 可追加）里的文件当作不影响任何测试，如 git 钩子、生成物；`runnerArgs` 追加到每条测试命令；`language` 缺省按仓探测（第一轮只有 `js`）。
+
+局限：依赖图只含静态 import；测试在运行时才读取的文件靠「领域内非代码文件」与「未知文件全量」两条兜底，经网络、进程间约定产生的耦合要靠声明契约。语言相关的部分在 `src/core/test-select/adapter.ts` 的 `LanguageAdapter` 接口后面，加一门语言 = 加一个实现并登记。
 
 ## 归属闸 / 引用闸 / 缺口表闸
 
